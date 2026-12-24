@@ -2,224 +2,184 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>মানব কঙ্কালের ৩ডি অ্যানাটমি - ইন্টারেক্টিভ ভিউয়ার</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Human Skeleton 3D Anatomy</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri','Segoe UI',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
---primary:#8A2BE2;--secondary:#00CED1;--accent:#FF6B6B;--success:#20BF6B;
---light:#F8F9FA;--card-bg:rgba(26,26,46,.85);--glass-bg:rgba(255,255,255,.08);
---glass-border:rgba(255,255,255,.12);
---gradient-primary:linear-gradient(135deg,#1A1A2E 0%,#16213E 50%,#0F3460 100%);
---gradient-secondary:linear-gradient(135deg,#8A2BE2 0%,#4A00E0 100%);
---gradient-accent:linear-gradient(135deg,#FF6B6B 0%,#FF8E53 100%);
---gradient-success:linear-gradient(135deg,#20BF6B 0%,#01BAEF 100%);
---gradient-card:linear-gradient(135deg,rgba(42,42,74,.9) 0%,rgba(32,32,58,.9) 100%);
---shadow-light:0 8px 32px rgba(0,0,0,.25);--shadow-medium:0 15px 35px rgba(0,0,0,.35);
---shadow-heavy:0 25px 50px rgba(0,0,0,.45);
---transition:all .4s cubic-bezier(.25,.8,.25,1);
+  --paper:#FDF8F3;--paper2:#FFFFFF;--ink:#1B1F3B;--ink2:#3D4263;--muted:#7A7F9A;
+  --line:#EAE2D9;--amber:#F59E0B;--coral:#F43F5E;--teal:#0D9488;--indigo:#4338CA;
+  --grad-brand:linear-gradient(135deg,#4338CA 0%,#6D28D9 45%,#0D9488 100%);
+  --grad-warm:linear-gradient(135deg,#F59E0B 0%,#F43F5E 100%);
+  --grad-soft:linear-gradient(135deg,#FFF7ED 0%,#FEF3C7 50%,#ECFDF5 100%);
+  --shadow-sm:0 1px 2px rgba(27,31,59,.06),0 1px 3px rgba(27,31,59,.08);
+  --shadow-md:0 4px 14px rgba(27,31,59,.08),0 2px 4px rgba(27,31,59,.04);
+  --shadow-lg:0 14px 34px rgba(27,31,59,.12),0 4px 10px rgba(27,31,59,.06);
+  --shadow-xl:0 26px 52px rgba(27,31,59,.16);
+  --radius:16px;--font-bn:'Hind Siliguri',system-ui,sans-serif;
+  --font-en:'Inter',system-ui,sans-serif;--t:.25s cubic-bezier(.4,0,.2,1);
+  --viewer-bg-1:#141A35;--viewer-bg-2:#0B1024;
 }
-body{background:var(--gradient-primary);color:#F0F0F0;min-height:100vh;overflow-x:hidden;position:relative}
-.container{max-width:1600px;margin:0 auto;padding:20px}
-.header{text-align:center;padding:40px 0;color:#fff;background:var(--glass-bg);border-radius:25px;margin-bottom:30px;backdrop-filter:blur(15px);border:1px solid var(--glass-border);box-shadow:var(--shadow-heavy);position:relative;overflow:hidden;transition:var(--transition)}
-.header:hover{transform:translateY(-5px);box-shadow:0 35px 70px rgba(0,0,0,.5)}
-.header::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--accent),var(--secondary),var(--primary));border-radius:25px 25px 0 0}
-h1{font-size:3.2rem;margin-bottom:15px;font-weight:700;background:linear-gradient(45deg,#FFF,#B0E0E6,#E6E6FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 5px 15px rgba(0,0,0,.3);position:relative;display:inline-block}
-h1::after{content:'';position:absolute;bottom:-10px;left:25%;width:50%;height:4px;background:linear-gradient(90deg,transparent,var(--secondary),var(--accent),transparent);border-radius:4px}
-.subtitle{font-size:1.5rem;opacity:.9;max-width:800px;margin:0 auto;line-height:1.6;font-weight:300;padding:0 20px;color:#E0E0E0}
-.dashboard{display:grid;grid-template-columns:1fr 420px;gap:30px;margin-top:20px}
-@media(max-width:1200px){.dashboard{grid-template-columns:1fr}}
-.model-container{background:var(--card-bg);border-radius:25px;overflow:hidden;box-shadow:var(--shadow-heavy);height:750px;position:relative;border:1px solid var(--glass-border);transition:var(--transition);backdrop-filter:blur(10px)}
-.model-container:hover{box-shadow:0 35px 70px rgba(0,0,0,.5)}
-#model-canvas{width:100%;height:100%;display:block;cursor:grab;transition:var(--transition)}
-#model-canvas:active{cursor:grabbing}
-.control-panel{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(42,42,74,.85);padding:20px;border-radius:20px;display:flex;gap:15px;backdrop-filter:blur(15px);border:1px solid var(--glass-border);box-shadow:var(--shadow-medium);transition:var(--transition)}
-.control-btn{background:var(--gradient-secondary);border:none;color:#fff;width:55px;height:55px;border-radius:15px;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 8px 20px rgba(138,43,226,.4);position:relative;overflow:hidden}
-.control-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:.5s}
-.control-btn:hover::before{left:100%}
-.control-btn:hover{background:var(--gradient-accent);transform:translateY(-5px) scale(1.1);box-shadow:0 12px 25px rgba(255,107,107,.4)}
-.control-btn.active{background:var(--gradient-accent);box-shadow:0 8px 20px rgba(255,107,107,.4)}
-.info-panel{background:var(--card-bg);border-radius:25px;padding:35px;box-shadow:var(--shadow-heavy);overflow-y:auto;max-height:750px;border:1px solid var(--glass-border);transition:var(--transition);backdrop-filter:blur(10px)}
-.info-panel:hover{box-shadow:0 35px 70px rgba(0,0,0,.5)}
-.info-panel::-webkit-scrollbar{width:8px}
-.info-panel::-webkit-scrollbar-track{background:rgba(42,42,74,.7);border-radius:10px}
-.info-panel::-webkit-scrollbar-thumb{background:var(--secondary);border-radius:10px}
-.panel-header{display:flex;align-items:center;gap:15px;margin-bottom:25px;padding-bottom:20px;border-bottom:3px solid var(--secondary);position:relative}
-.panel-header::after{content:'';position:absolute;bottom:-3px;left:0;width:100px;height:3px;background:var(--accent);border-radius:3px}
-.panel-icon{width:60px;height:60px;background:var(--gradient-secondary);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;box-shadow:0 8px 20px rgba(138,43,226,.3);transition:var(--transition)}
-.panel-icon:hover{transform:rotate(15deg) scale(1.1);background:var(--gradient-accent)}
-.panel-title{color:var(--light);font-size:2rem;font-weight:700;position:relative}
-.organ-info{display:none;animation:slideIn .5s ease}
-@keyframes slideIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-.organ-info.active{display:block}
-.info-section{margin-bottom:30px;position:relative}
-.info-section h3{color:var(--light);margin-bottom:15px;font-size:1.5rem;display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid rgba(255,255,255,.1);position:relative}
-.info-section h3::after{content:'';position:absolute;bottom:-2px;left:0;width:50px;height:2px;background:var(--accent);border-radius:2px}
-.info-section h3 i{color:var(--accent)}
-.info-section p{margin-bottom:20px;text-align:justify;font-size:1.15rem;line-height:1.7;color:#D0D0D0}
-.info-section ul{margin:15px 0 25px 30px}
-.info-section li{margin-bottom:12px;line-height:1.6;position:relative;padding-left:15px;transition:var(--transition);color:#D0D0D0}
-.info-section li:hover{transform:translateX(5px);color:var(--light)}
-.info-section li:before{content:'▸';color:var(--accent);position:absolute;left:-15px;font-size:1.2rem}
-.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin:25px 0}
-.feature-card{background:var(--gradient-card);padding:25px 20px;border-radius:15px;text-align:center;box-shadow:var(--shadow-light);border:2px solid transparent;transition:var(--transition);cursor:pointer;position:relative;overflow:hidden;backdrop-filter:blur(5px)}
-.feature-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:5px;background:var(--gradient-secondary);transform:scaleX(0);transform-origin:left;transition:var(--transition)}
-.feature-card:hover::before{transform:scaleX(1)}
-.feature-card:hover{transform:translateY(-10px);border-color:var(--secondary);box-shadow:0 20px 40px rgba(0,206,209,.2);background:linear-gradient(135deg,rgba(50,50,85,.9) 0%,rgba(38,38,68,.9) 100%)}
-.feature-icon{width:60px;height:60px;background:var(--gradient-secondary);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:1.5rem;color:#fff;transition:var(--transition);box-shadow:0 8px 20px rgba(138,43,226,.3)}
-.feature-card:hover .feature-icon{transform:rotate(15deg) scale(1.1);background:var(--gradient-accent);box-shadow:0 10px 25px rgba(255,107,107,.4)}
-.feature-card h4{color:var(--light);font-size:1.1rem;margin-bottom:8px;font-weight:600}
-.feature-card p{color:#B0B0B0;font-size:.9rem;line-height:1.4}
-.loading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:var(--light);z-index:10;background:var(--card-bg);padding:50px;border-radius:25px;box-shadow:var(--shadow-heavy);min-width:350px;transition:var(--transition);backdrop-filter:blur(10px);border:1px solid var(--glass-border)}
-.loading-spinner{border:5px solid rgba(0,206,209,.2);border-radius:50%;border-top:5px solid var(--secondary);width:70px;height:70px;animation:spin 1s linear infinite;margin:0 auto 25px}
-@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
-.status-bar{position:absolute;top:30px;left:30px;right:30px;display:flex;justify-content:space-between;align-items:center;z-index:100}
-.status-item{background:rgba(42,42,74,.85);color:var(--light);padding:15px 25px;border-radius:15px;backdrop-filter:blur(15px);border:1px solid var(--glass-border);display:flex;align-items:center;gap:12px;font-weight:500;transition:var(--transition);box-shadow:var(--shadow-light)}
-.status-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-medium)}
-.status-badge{background:var(--gradient-success);padding:8px 15px;border-radius:25px;font-size:.9rem;display:flex;align-items:center;gap:8px;animation:pulse 2s infinite;transition:var(--transition);color:#fff;box-shadow:0 5px 15px rgba(32,191,107,.4)}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
-.part-label{position:absolute;background:rgba(42,42,74,.9);color:var(--light);padding:12px 20px;border-radius:25px;font-size:1rem;font-weight:600;z-index:50;backdrop-filter:blur(10px);border:1px solid var(--glass-border);box-shadow:0 8px 25px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:var(--transition);white-space:nowrap}
-.part-label.active{opacity:1}
-.part-label::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid rgba(42,42,74,.9)}
-.tooltip{position:absolute;background:rgba(42,42,74,.95);color:var(--light);padding:20px;border-radius:15px;max-width:300px;z-index:200;backdrop-filter:blur(15px);border:1px solid var(--glass-border);box-shadow:var(--shadow-medium);pointer-events:none;opacity:0;transition:opacity .3s ease}
-.tooltip.active{opacity:1}
-.tooltip h4{color:var(--secondary);margin-bottom:10px;font-size:1.2rem}
-.tooltip p{font-size:.95rem;line-height:1.5;color:#D0D0D0}
-.footer{text-align:center;margin-top:40px;padding:30px;color:var(--light);background:var(--glass-bg);border-radius:20px;backdrop-filter:blur(15px);border:1px solid var(--glass-border);transition:var(--transition);box-shadow:var(--shadow-medium)}
-.footer:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.theme-toggle{position:fixed;top:20px;right:20px;background:rgba(42,42,74,.85);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--light);cursor:pointer;z-index:1000;backdrop-filter:blur(10px);border:1px solid var(--glass-border);transition:var(--transition);box-shadow:var(--shadow-light)}
-.theme-toggle:hover{transform:rotate(30deg) scale(1.1);background:rgba(50,50,85,.95)}
-.progress-container{width:100%;height:5px;background:rgba(255,255,255,.1);position:absolute;bottom:0;left:0;overflow:hidden;border-radius:0 0 25px 25px}
-.progress-bar{height:100%;background:var(--gradient-secondary);width:0%;transition:width .3s ease;border-radius:0 0 25px 25px}
-.floating-element{position:absolute;width:100px;height:100px;border-radius:50%;background:rgba(138,43,226,.1);filter:blur(30px);z-index:-1;animation:float 15s infinite ease-in-out}
-@keyframes float{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(20px,20px) rotate(90deg)}50%{transform:translate(0,40px) rotate(180deg)}75%{transform:translate(-20px,20px) rotate(270deg)}}
-.floating-element:nth-child(1){top:10%;left:10%;width:150px;height:150px;animation-duration:20s;background:rgba(138,43,226,.15)}
-.floating-element:nth-child(2){top:60%;right:10%;width:120px;height:120px;animation-duration:25s;background:rgba(0,206,209,.15)}
-.floating-element:nth-child(3){bottom:20%;left:20%;width:80px;height:80px;animation-duration:15s;background:rgba(255,107,107,.15)}
-@media(max-width:1200px){.dashboard{grid-template-columns:1fr;gap:20px}.model-container,.info-panel{height:600px}}
-@media(max-width:768px){.container{padding:15px}h1{font-size:2.2rem}.subtitle{font-size:1.1rem}.model-container,.info-panel{height:500px}.control-panel{bottom:20px;padding:15px}.control-btn{width:45px;height:45px;font-size:1.1rem}.status-bar{top:20px;left:20px;right:20px;flex-direction:column;gap:10px}.feature-grid{grid-template-columns:1fr}.info-panel{padding:25px}.panel-header{flex-direction:column;text-align:center;gap:10px}.panel-title{font-size:1.6rem}}
-@media(max-width:480px){h1{font-size:1.8rem}.subtitle{font-size:1rem}.model-container,.info-panel{height:400px}.control-panel{bottom:15px;padding:10px;gap:10px}.control-btn{width:40px;height:40px;font-size:1rem}.info-panel{padding:20px}.feature-grid{gap:15px}.feature-card{padding:20px 15px}.feature-icon{width:50px;height:50px;font-size:1.2rem}}
+html,body{width:100%;overflow-x:hidden}
+body{
+  font-family:var(--font-bn);background:var(--paper);color:var(--ink);
+  min-height:100vh;line-height:1.5;
+  background-image:
+    radial-gradient(circle at 8% 0%,#FFE8D1 0,transparent 42%),
+    radial-gradient(circle at 92% 6%,#D7F5EE 0,transparent 38%),
+    radial-gradient(circle at 50% 100%,#E6E3FF 0,transparent 42%);
+  background-attachment:fixed;
+}
+body.lang-en{font-family:var(--font-en)}
+.topbar{position:sticky;top:0;z-index:500;background:rgba(253,248,243,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1500px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-icon{width:44px;height:44px;border-radius:13px;background:var(--grad-brand);display:grid;place-items:center;color:#fff;font-size:1.2rem;box-shadow:0 6px 16px rgba(67,56,202,.35);flex-shrink:0}
+.brand-text{min-width:0}
+.brand-title{font-size:1.05rem;font-weight:700;color:var(--ink);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:.72rem;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-switch{display:inline-flex;background:#F3ECE4;border-radius:10px;padding:3px;border:1px solid var(--line);flex-shrink:0}
+.lang-btn{border:none;background:transparent;padding:7px 14px;border-radius:8px;font-weight:600;font-size:.82rem;color:var(--muted);cursor:pointer;transition:var(--t);font-family:inherit}
+.lang-btn.active{background:#fff;color:var(--indigo);box-shadow:var(--shadow-sm)}
+.wrap{max-width:1500px;margin:0 auto;padding:18px}
+.hero{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,247,237,.78));border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow-md);margin-bottom:18px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad-warm)}
+.hero h1{font-size:clamp(1.3rem,4vw,2rem);font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero h1 i{color:var(--indigo)}
+.hero p{color:var(--muted);font-size:clamp(.85rem,2vw,1rem);margin-top:6px;max-width:760px}
+.grid{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+.viewer{background:radial-gradient(circle at 50% 35%,var(--viewer-bg-1) 0%,var(--viewer-bg-2) 78%);border:1px solid #232A4A;border-radius:var(--radius);box-shadow:var(--shadow-xl);overflow:hidden;position:relative;height:min(74vh,720px);contain:layout paint}
+@media(max-width:1100px){.viewer{height:58vh;min-height:340px}}
+@media(max-width:600px){.viewer{height:52vh;min-height:300px}}
+.viewer::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(circle at 50% 42%,rgba(91,108,255,.18) 0,transparent 55%),radial-gradient(circle at 50% 120%,rgba(13,148,136,.18) 0,transparent 50%)}
+#canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none;position:relative;z-index:2}
+#canvas:active{cursor:grabbing}
+.viewer-badge{position:absolute;top:12px;left:12px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.pill{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:.76rem;font-weight:600;color:var(--ink);box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;gap:6px;backdrop-filter:blur(8px);pointer-events:auto}
+.pill.ok{color:#047857;background:#ECFDF5;border-color:#A7F3D0}
+.pill.load{color:#B45309;background:#FFFBEB;border-color:#FDE68A}
+.controls{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:9px;border-radius:16px;background:rgba(20,26,53,.82);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 30px rgba(0,0,0,.45);backdrop-filter:blur(12px);z-index:30;max-width:calc(100% - 20px)}
+.ctrl{width:46px;height:46px;border-radius:12px;border:none;cursor:pointer;background:rgba(255,255,255,.09);color:#E8EAF6;font-size:1.05rem;display:grid;place-items:center;transition:var(--t);flex-shrink:0}
+.ctrl:hover{background:var(--grad-warm);color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px rgba(244,63,94,.4)}
+.ctrl:active{transform:scale(.94)}
+.ctrl.active{background:var(--grad-warm);color:#fff;box-shadow:0 8px 18px rgba(244,63,94,.4)}
+@media(max-width:600px){.ctrl{width:40px;height:40px;font-size:.95rem;border-radius:10px}.controls{gap:6px;padding:7px}}
+.tooltip{position:absolute;z-index:40;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;background:#FFF8EC;color:#1B1F3B;padding:7px 12px;border-radius:9px;font-size:.82rem;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.45);max-width:240px;line-height:1.35;border:1px solid #F3D9A4}
+.tooltip.show{opacity:1;transform:translateY(0)}
+.tooltip::after{content:'';position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#FFF8EC;border-bottom:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;z-index:50;background:rgba(11,16,36,.88);backdrop-filter:blur(6px);color:#E8EAF6}
+.loading-card{text-align:center;padding:28px}
+.spinner{width:52px;height:52px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#FBBF24;animation:spin 1s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-card h3{font-size:1.05rem;font-weight:700;color:#fff}
+.loading-card p{font-size:.82rem;color:#B6BCE0;margin-top:4px}
+.bar{width:100%;height:4px;background:rgba(255,255,255,.14);border-radius:4px;overflow:hidden;margin-top:14px;min-width:240px}
+.bar>i{display:block;height:100%;width:0;background:var(--grad-warm);transition:width .25s}
+.panel{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg);height:min(74vh,720px);display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:1100px){.panel{height:auto;max-height:none}}
+.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:12px;flex-shrink:0;background:var(--grad-soft)}
+.panel-ico{width:44px;height:44px;border-radius:12px;background:var(--grad-brand);color:#fff;display:grid;place-items:center;font-size:1.15rem;flex-shrink:0;box-shadow:0 6px 14px rgba(67,56,202,.32)}
+.panel-head h2{font-size:1.12rem;font-weight:700;line-height:1.3;word-break:break-word;color:var(--ink)}
+.panel-head .en{font-size:.78rem;color:var(--muted);font-weight:500;margin-top:2px}
+.panel-body{padding:18px 20px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.panel-body::-webkit-scrollbar{width:7px}
+.panel-body::-webkit-scrollbar-thumb{background:#D8CFC4;border-radius:10px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-bottom:18px}
+.chip{background:#FBF7F2;border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;cursor:pointer;transition:var(--t);display:flex;flex-direction:column;align-items:center;gap:6px}
+.chip:hover{border-color:var(--amber);background:#FFF7ED;transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.chip.active{border-color:var(--amber);background:#FFF7ED;box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+.chip .ico{width:34px;height:34px;border-radius:10px;background:var(--grad-brand);color:#fff;display:grid;place-items:center;font-size:.9rem}
+.chip b{font-size:.8rem;font-weight:600;line-height:1.2;color:var(--ink)}
+.chip span{font-size:.68rem;color:var(--muted);line-height:1.15}
+.detail-title{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--line)}
+.detail-title i{color:var(--coral)}
+.detail-title .badge{margin-left:auto;font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:20px;background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA;white-space:nowrap}
+.detail p{font-size:.93rem;color:var(--ink2);line-height:1.75;margin-bottom:14px;text-align:justify}
+.facts{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.facts li{font-size:.87rem;color:var(--ink2);background:#FBF7F2;border:1px solid var(--line);border-radius:9px;padding:8px 12px 8px 30px;position:relative;line-height:1.55}
+.facts li::before{content:'✓';position:absolute;left:10px;top:8px;color:var(--teal);font-weight:700;font-size:.8rem}
+.group-tag{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;padding:5px 11px;border-radius:20px}
+.footer{text-align:center;padding:22px 14px;color:var(--muted);font-size:.8rem}
+.footer b{color:var(--ink)}
+@media(max-width:600px){
+  .wrap{padding:12px}.hero{padding:16px 16px;margin-bottom:12px}
+  .panel-head{padding:14px 16px}.panel-body{padding:14px 16px}
+  .chips{grid-template-columns:repeat(2,1fr);gap:8px}
+  .brand-sub{display:none}.brand-title{font-size:.95rem}
+  .lang-btn{padding:6px 11px;font-size:.78rem}
+}
 </style>
 </head>
 <body>
-<div class="floating-element"></div>
-<div class="floating-element"></div>
-<div class="floating-element"></div>
-
-<div class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></div>
-
-<div class="container">
-<header class="header">
-<h1><i class="fas fa-bone"></i> মানব কঙ্কালের ৩ডি অ্যানাটমি</h1>
-<p class="subtitle">ইন্টারেক্টিভ ৩ডি মডেলের মাধ্যমে মানব কঙ্কালের গঠন ও কার্যাবলী গভীরভাবে অন্বেষণ করুন</p>
-<div class="progress-container"><div class="progress-bar" id="load-progress-bar"></div></div>
-</header>
-
-<div class="dashboard">
-<div class="model-container">
-<div class="loading">
-<div class="loading-spinner"></div>
-<h3>মানব কঙ্কালের ৩ডি মডেল লোড হচ্ছে</h3>
-<p id="load-progress">প্রস্তুত হচ্ছে...</p>
-</div>
-<canvas id="model-canvas"></canvas>
-<div class="status-bar">
-<div class="status-item"><i class="fas fa-eye"></i><span>ইন্টারেক্টিভ ভিউয়ার</span></div>
-<div id="model-status" class="status-badge"><i class="fas fa-sync-alt fa-spin"></i> লোডিং...</div>
-</div>
-<div id="part-labels"></div>
-<div class="tooltip" id="part-tooltip"></div>
-<div class="control-panel">
-<button class="control-btn active" id="rotate-btn" title="ঘূর্ণন কন্ট্রোল"><i class="fas fa-sync-alt"></i></button>
-<button class="control-btn" id="reset-btn" title="দৃশ্য রিসেট"><i class="fas fa-home"></i></button>
-<button class="control-btn" id="wireframe-btn" title="ওয়্যারফ্রেম মোড"><i class="fas fa-border-style"></i></button>
-<button class="control-btn" id="zoom-in-btn" title="জুম ইন"><i class="fas fa-search-plus"></i></button>
-<button class="control-btn" id="zoom-out-btn" title="জুম আউট"><i class="fas fa-search-minus"></i></button>
-<button class="control-btn" id="explode-btn" title="এক্সপ্লোড ভিউ"><i class="fas fa-up-right-and-down-left-from-center"></i></button>
-</div>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-icon"><i class="fas fa-bone"></i></div>
+      <div class="brand-text">
+        <div class="brand-title" data-i18n="brandTitle">মানব কঙ্কালের ৩ডি অ্যানাটমি</div>
+        <div class="brand-sub" data-i18n="brandSub">ইন্টারেক্টিভ অ্যানাটমি ভিউয়ার</div>
+      </div>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="bn">বাংলা</button>
+      <button class="lang-btn" data-lang="en">English</button>
+    </div>
+  </div>
 </div>
 
-<div class="info-panel">
-<div class="panel-header">
-<div class="panel-icon"><i class="fas fa-info-circle"></i></div>
-<h2 class="panel-title" id="current-part">কঙ্কাল পরিচিতি</h2>
-</div>
+<div class="wrap">
+  <div class="hero">
+    <h1><i class="fas fa-bone"></i><span data-i18n="heroTitle">মানব কঙ্কালের ৩ডি অ্যানাটমি</span></h1>
+    <p data-i18n="heroSub">অস্থির ওপর হোভার করলে নাম দেখাবে, ক্লিক করলে বিস্তারিত তথ্য পাবেন</p>
+  </div>
 
-<div class="feature-grid">
-<div class="feature-card" data-part="skull"><div class="feature-icon"><i class="fas fa-skull"></i></div><h4>করোটি</h4><p>Skull / Skull bones</p></div>
-<div class="feature-card" data-part="vertebral"><div class="feature-icon"><i class="fas fa-bone"></i></div><h4>মেরুদণ্ড</h4><p>Vertebral Column</p></div>
-<div class="feature-card" data-part="thoracic"><div class="feature-icon"><i class="fas fa-ribbon"></i></div><h4>বক্ষপিঞ্জর</h4><p>Thoracic Cage</p></div>
-<div class="feature-card" data-part="upper_limb"><div class="feature-icon"><i class="fas fa-hand"></i></div><h4>ঊর্ধ্ব অঙ্গ</h4><p>Upper Limb / Hand</p></div>
-<div class="feature-card" data-part="pelvic"><div class="feature-icon"><i class="fas fa-person"></i></div><h4>শ্রোণি</h4><p>Pelvic Girdle</p></div>
-<div class="feature-card" data-part="lower_limb"><div class="feature-icon"><i class="fas fa-shoe-prints"></i></div><h4>নিম্ন অঙ্গ</h4><p>Lower Limb / Foot</p></div>
-</div>
+  <div class="grid">
+    <div class="viewer">
+      <canvas id="canvas"></canvas>
+      <div class="viewer-badge">
+        <div class="pill"><i class="fas fa-eye"></i><span data-i18n="viewerPill">ইন্টারেক্টিভ ভিউয়ার</span></div>
+        <div class="pill load" id="statusPill"><i class="fas fa-spinner fa-spin"></i><span data-i18n="loading">লোডিং...</span></div>
+      </div>
+      <div class="tooltip" id="tooltip"></div>
+      <div class="controls">
+        <button class="ctrl" id="btnRotate" title="Rotate"><i class="fas fa-sync-alt"></i></button>
+        <button class="ctrl" id="btnReset" title="Reset"><i class="fas fa-house"></i></button>
+        <button class="ctrl" id="btnWire" title="Wireframe"><i class="fas fa-border-style"></i></button>
+        <button class="ctrl" id="btnZoomIn" title="Zoom In"><i class="fas fa-magnifying-glass-plus"></i></button>
+        <button class="ctrl" id="btnZoomOut" title="Zoom Out"><i class="fas fa-magnifying-glass-minus"></i></button>
+        <button class="ctrl" id="btnExplode" title="Explode"><i class="fas fa-up-right-and-down-left-from-center"></i></button>
+      </div>
+      <div class="loading" id="loading">
+        <div class="loading-card">
+          <div class="spinner"></div>
+          <h3 data-i18n="loadingTitle">কঙ্কালের ৩ডি মডেল লোড হচ্ছে</h3>
+          <p id="loadText" data-i18n="loadingSub">প্রস্তুত হচ্ছে...</p>
+          <div class="bar"><i id="loadBar"></i></div>
+        </div>
+      </div>
+    </div>
 
-<div id="default-info" class="organ-info active">
-<div class="info-section">
-<h3><i class="fas fa-star-of-life"></i> মানব কঙ্কাল সম্পর্কে</h3>
-<p>মানব কঙ্কাল মানবদেহের কাঠামোগত ভিত্তি। এটি ২০৬টি অস্থি নিয়ে গঠিত যা দেহকে আকৃতি দেয়, অঙ্গসমূহকে রক্ষা করে এবং চলাচলে সহায়তা করে। কঙ্কালকে প্রধানত দুই ভাগে ভাগ করা হয়: অক্ষীয় কঙ্কাল (Axial Skeleton) এবং উপাঙ্গীয় কঙ্কাল (Appendicular Skeleton)।</p>
-</div>
-<div class="info-section">
-<h3><i class="fas fa-tasks"></i> প্রধান কার্যাবলী</h3>
-<ul>
-<li>দেহকে কাঠামোগত আকৃতি প্রদান</li>
-<li>মস্তিষ্ক, হৃদয়, ফুসফুসের মতো গুরুত্বপূর্ণ অঙ্গ রক্ষা</li>
-<li>পেশির সাথে যুক্ত হয়ে চলাচল সম্ভব করা</li>
-<li>অস্থিমজ্জায় রক্তকণিকা উৎপাদন</li>
-<li>ক্যালসিয়াম ও ফসফরাস সংরক্ষণ</li>
-</ul>
-</div>
-</div>
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-ico"><i class="fas fa-info-circle"></i></div>
+        <div style="min-width:0">
+          <h2 id="panelTitle" data-i18n="panelTitle">কঙ্কাল পরিচিতি</h2>
+          <div class="en" id="panelEn"></div>
+        </div>
+      </div>
+      <div class="panel-body" id="panelBody">
+        <div class="chips" id="chips"></div>
+        <div id="detail"></div>
+      </div>
+    </div>
+  </div>
 
-<div id="skull-info" class="organ-info">
-<div class="info-section"><h3><i class="fas fa-skull"></i> করোটি (Skull)</h3>
-<p>করোটি মাথার অস্থিগুলোর সমষ্টি, যা মস্তিষ্ককে রক্ষা করে। এটি ক্রেনিয়াম (Cranium) এবং মুখমণ্ডলের অস্থি (Facial Bones) নিয়ে গঠিত। আপনার মডেলে Ethmoid, Frontal, Nasal, Occipital, Parietal, Sphenoid, Temporal, Zygomatic, Maxilla, Mandible ইত্যাদি অস্থি রয়েছে।</p></div>
-<div class="info-section"><h3><i class="fas fa-cogs"></i> গঠন ও বৈশিষ্ট্য</h3>
-<ul><li><strong>মোট অস্থি:</strong> ২২টি (ক্রেনিয়াম ৮ + মুখমণ্ডল ১৪)</li><li><strong>কার্য:</strong> মস্তিষ্ক সুরক্ষা, ইন্দ্রিয় অঙ্গ ধারণ</li><li><strong>জোড়:</strong> Sutures (অচল সন্ধি)</li><li><strong>বিশেষ:</strong> Mandible একমাত্র চলনশীল অস্থি</li></ul></div>
-</div>
-
-<div id="vertebral-info" class="organ-info">
-<div class="info-section"><h3><i class="fas fa-bone"></i> মেরুদণ্ড (Vertebral Column)</h3>
-<p>মেরুদণ্ড দেহের কেন্দ্রীয় অক্ষ, যা মস্তিষ্ক থেকে শ্রোণি পর্যন্ত বিস্তৃত। এটি ৩৩টি কশেরুকা নিয়ে গঠিত: ৭টি সার্ভিক্যাল (C1–C7), ১২টি থোরাসিক (T1–T12), ৫টি লাম্বার (L1–L5), ৫টি স্যাক্রাল (সংযুক্ত) এবং ৪টি কক্সিজিয়াল (সংযুক্ত)। আপনার মডেলে Vertebra_C1_Atlas থেকে Vertebra_T12 এবং Sacrum, Coccyx রয়েছে।</p></div>
-<div class="info-section"><h3><i class="fas fa-cogs"></i> গঠন ও বৈশিষ্ট্য</h3>
-<ul><li><strong>সার্ভিক্যাল:</strong> ৭টি, ঘাড়ের নড়াচড়া</li><li><strong>থোরাসিক:</strong> ১২টি, পাঁজরের সাথে যুক্ত</li><li><strong>লাম্বার:</strong> ৫টি, ভার বহন করে</li><li><strong>ইন্টারভার্টেব্রাল ডিস্ক:</strong> শক অ্যাবজর্বার</li></ul></div>
-</div>
-
-<div id="thoracic-info" class="organ-info">
-<div class="info-section"><h3><i class="fas fa-ribbon"></i> বক্ষপিঞ্জর (Thoracic Cage)</h3>
-<p>বক্ষপিঞ্জর বুকের অস্থি-কাঠামো, যা হৃদয় ও ফুসফুসকে রক্ষা করে। এতে ১২ জোড়া পাঁজর (Rib_01–Rib_12), স্টার্নাম (Sternum) এবং কস্টাল কার্টিলেজ রয়েছে। আপনার মডেলে Rib_01_L/R থেকে Rib_12_L/R এবং Sternum_Body, Manubrium, Xiphoid_Process রয়েছে।</p></div>
-<div class="info-section"><h3><i class="fas fa-cogs"></i> গঠন ও বৈশিষ্ট্য</h3>
-<ul><li><strong>পাঁজর:</strong> ১২ জোড়া (২৪টি)</li><li><strong>প্রকৃত পাঁজর:</strong> ১–৭ জোড়া</li><li><strong>মিথ্যা পাঁজর:</strong> ৮–১০ জোড়া</li><li><strong>ভাসমান পাঁজর:</strong> ১১–১২ জোড়া</li></ul></div>
-</div>
-
-<div id="upper_limb-info" class="organ-info">
-<div class="info-section"><h3><i class="fas fa-hand"></i> ঊর্ধ্ব অঙ্গ (Upper Limb)</h3>
-<p>ঊর্ধ্ব অঙ্গে কাঁধের গার্ডল (Clavicle, Scapula), হিউমেরাস, রেডিয়াস, আলনা এবং হাতের অস্থিসমূহ (Carpals, Metacarpals, Phalanges) রয়েছে। আপনার মডেলে Hand_L ও Hand_R-এর অধীনে সব কার্পাল, মেটাকার্পাল ও ফ্যালাঞ্জ রয়েছে।</p></div>
-<div class="info-section"><h3><i class="fas fa-cogs"></i> গঠন ও বৈশিষ্ট্য</h3>
-<ul><li><strong>কাঁধ:</strong> Clavicle + Scapula</li><li><strong>বাহু:</strong> Humerus</li><li><strong>প্রকোষ্ঠ:</strong> Radius + Ulna</li><li><strong>হাত:</strong> ৮ কার্পাল, ৫ মেটাকার্পাল, ১৪ ফ্যালাঞ্জ</li></ul></div>
-</div>
-
-<div id="pelvic-info" class="organ-info">
-<div class="info-section"><h3><i class="fas fa-person"></i> শ্রোণি (Pelvic Girdle)</h3>
-<p>শ্রোণি গার্ডল দুটি হিপ বোন (Hip_Bone_L, Hip_Bone_R) নিয়ে গঠিত, যা মেরুদণ্ডের সাথে নিম্ন অঙ্গকে সংযুক্ত করে। এটি দেহের ওজন বহন করে এবং শ্রোণি গহ্বরের অঙ্গসমূহকে রক্ষা করে।</p></div>
-<div class="info-section"><h3><i class="fas fa-cogs"></i> গঠন ও বৈশিষ্ট্য</h3>
-<ul><li><strong>অস্থি:</strong> Ilium, Ischium, Pubis (সংযুক্ত)</li><li><strong>সন্ধি:</strong> Sacroiliac joint, Pubic symphysis</li><li><strong>কার্য:</strong> ভার বহন, অঙ্গ রক্ষা</li></ul></div>
-</div>
-
-<div id="lower_limb-info" class="organ-info">
-<div class="info-section"><h3><i class="fas fa-shoe-prints"></i> নিম্ন অঙ্গ (Lower Limb)</h3>
-<p>নিম্ন অঙ্গে ফিমার (Femur), প্যাটেলা (Patella), টিবিয়া (Tibia), ফিবুলা (Fibula) এবং পায়ের অস্থিসমূহ (Tarsals, Metatarsals, Phalanges) রয়েছে। আপনার মডেলে Femur_L/R, Patella_L/R, Tibia_L/R, Fibula_L/R এবং Foot_L/R-এর অধীনে সব অস্থি রয়েছে।</p></div>
-<div class="info-section"><h3><i class="fas fa-cogs"></i> গঠন ও বৈশিষ্ট্য</h3>
-<ul><li><strong>ঊরু:</strong> Femur (দেহের দীর্ঘতম অস্থি)</li><li><strong>হাঁটু:</strong> Patella</li><li><strong>পায়ের নিচের অংশ:</strong> Tibia + Fibula</li><li><strong>পা:</strong> ৭ টার্সাল, ৫ মেটাটার্সাল, ১৪ ফ্যালাঞ্জ</li></ul></div>
-</div>
-</div>
-</div>
-
-<footer class="footer">
-<p><i class="fas fa-bone"></i> মানব কঙ্কালের 3D অ্যানাটমি | মোঃ তাফসীর কবির খান | © ২০২৫</p>
-</footer>
+  <div class="footer">
+    <p><i class="fas fa-bone"></i> <span data-i18n="footer">মানব কঙ্কালের 3D অ্যানাটমি</span> | <b>Md. Tafsir Kabir Khan</b> | © 2025</p>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -227,49 +187,757 @@ h1::after{content:'';position:absolute;bottom:-10px;left:25%;width:50%;height:4p
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
 <script>
-/* ================= DATA ================= */
-const skeletonData = {
-  parts: {
-    skull:{name:'করোটি (Skull)',desc:'মস্তিষ্ক ও ইন্দ্রিয় অঙ্গকে রক্ষা করে। ক্রেনিয়াম ও মুখমণ্ডলের অস্থি নিয়ে গঠিত।'},
-    vertebral:{name:'মেরুদণ্ড (Vertebral Column)',desc:'দেহের কেন্দ্রীয় অক্ষ, ৩৩টি কশেরুকা নিয়ে গঠিত। মেরুদণ্ডের মধ্য দিয়ে স্নায়ুরজ্জু যায়।'},
-    thoracic:{name:'বক্ষপিঞ্জর (Thoracic Cage)',desc:'হৃদয় ও ফুসফুসকে রক্ষা করে। ১২ জোড়া পাঁজর, স্টার্নাম ও কস্টাল কার্টিলেজ নিয়ে গঠিত।'},
-    upper_limb:{name:'ঊর্ধ্ব অঙ্গ (Upper Limb)',desc:'কাঁধ, বাহু, প্রকোষ্ঠ ও হাতের অস্থিসমূহ।'},
-    hand:{name:'হাত (Hand)',desc:'৮টি কার্পাল, ৫টি মেটাকার্পাল ও ১৪টি ফ্যালাঞ্জ নিয়ে গঠিত।'},
-    pelvic:{name:'শ্রোণি (Pelvic Girdle)',desc:'দুটি হিপ বোন নিয়ে গঠিত, দেহের ভার বহন করে ও শ্রোণি গহ্বরের অঙ্গ রক্ষা করে।'},
-    lower_limb:{name:'নিম্ন অঙ্গ (Lower Limb)',desc:'ফিমার, প্যাটেলা, টিবিয়া, ফিবুলা ও পায়ের অস্থিসমূহ।'},
-    foot:{name:'পা (Foot)',desc:'৭টি টার্সাল, ৫টি মেটাটার্সাল ও ১৪টি ফ্যালাঞ্জ নিয়ে গঠিত।'},
-    cartilage:{name:'কার্টিলেজ ও ডিস্ক',desc:'অস্থিসন্ধির মধ্যে শক অ্যাবজর্বার হিসেবে কাজ করে।'},
-    teeth:{name:'দাঁত (Teeth)',desc:'খাদ্য চিবানো ও কথা বলায় সহায়ক।'}
+/* ===== 1. UI STRINGS ===== */
+const UI={
+  bn:{brandTitle:'মানব কঙ্কালের ৩ডি অ্যানাটমি',brandSub:'ইন্টারেক্টিভ অ্যানাটমি ভিউয়ার',
+    heroTitle:'মানব কঙ্কালের ৩ডি অ্যানাটমি',heroSub:'অস্থির ওপর হোভার করলে নাম দেখাবে, ক্লিক করলে বিস্তারিত তথ্য পাবেন',
+    viewerPill:'ইন্টারেক্টিভ ভিউয়ার',loading:'লোডিং...',loadingTitle:'কঙ্কালের ৩ডি মডেল লোড হচ্ছে',
+    loadingSub:'প্রস্তুত হচ্ছে...',panelTitle:'কঙ্কাল পরিচিতি',footer:'মানব কঙ্কালের 3D অ্যানাটমি',
+    loaded:'মডেল লোডেড',errorTitle:'লোডিং ত্রুটি',errorSub:'Human_Skeleton_Anatomical.glb লোড করা যায়নি',
+    retry:'আবার চেষ্টা করুন',desc:'বিস্তারিত বর্ণনা',facts:'গুরুত্বপূর্ণ তথ্য',group:'শ্রেণি',
+    defaultTitle:'কঙ্কাল পরিচিতি',
+    defaultDesc:'মানব কঙ্কাল মানবদেহের কাঠামোগত ভিত্তি। এটি ২০৬টি অস্থি নিয়ে গঠিত যা দেহকে আকৃতি দেয়, অঙ্গসমূহকে রক্ষা করে এবং চলাচলে সহায়তা করে। কঙ্কালকে প্রধানত দুই ভাগে ভাগ করা হয়: অক্ষীয় কঙ্কাল (Axial Skeleton) এবং উপাঙ্গীয় কঙ্কাল (Appendicular Skeleton)। অক্ষীয় কঙ্কালে করোটি, মেরুদণ্ড ও বক্ষপিঞ্জর পড়ে; উপাঙ্গীয় কঙ্কালে ঊর্ধ্ব ও নিম্ন অঙ্গ এবং তাদের গার্ডল পড়ে। অস্থিসমূহ অস্থিসন্ধি (joint) দিয়ে যুক্ত থাকে এবং পেশির সংকোচনে দেহের নড়াচড়া ঘটে। এছাড়া অস্থিমজ্জা রক্তকণিকা উৎপাদন করে এবং অস্থি ক্যালসিয়াম-ফসফরাসের ভাণ্ডার হিসেবে কাজ করে।',
+    defaultFacts:['মোট অস্থি: ২০৬টি (প্রাপ্তবয়স্কে)','অক্ষীয় কঙ্কাল: ৮০টি','উপাঙ্গীয় কঙ্কাল: ১২৬টি','দেহকে কাঠামোগত আকৃতি প্রদান','মস্তিষ্ক, হৃদয়, ফুসফুসের মতো অঙ্গ রক্ষা','পেশির সাথে যুক্ত হয়ে চলাচল সম্ভব করা','অস্থিমজ্জায় রক্তকণিকা উৎপাদন','ক্যালসিয়াম ও ফসফরাস সংরক্ষণ'],
+    groups:{skull:'করোটি',vertebral:'মেরুদণ্ড',thoracic:'বক্ষপিঞ্জর',upper_limb:'ঊর্ধ্ব অঙ্গ',hand:'হাত',pelvic:'শ্রোণি',lower_limb:'নিম্ন অঙ্গ',foot:'পা',cartilage:'কার্টিলেজ ও ডিস্ক',teeth:'দাঁত'}},
+  en:{brandTitle:'Human Skeleton 3D Anatomy',brandSub:'Interactive Anatomy Viewer',
+    heroTitle:'Human Skeleton 3D Anatomy',heroSub:'Hover a bone to see its name, click for full details',
+    viewerPill:'Interactive Viewer',loading:'Loading...',loadingTitle:'Loading skeleton 3D model',
+    loadingSub:'Preparing...',panelTitle:'Skeleton Overview',footer:'Human Skeleton 3D Anatomy',
+    loaded:'Model Loaded',errorTitle:'Loading Error',errorSub:'Failed to load Human_Skeleton_Anatomical.glb',
+    retry:'Try Again',desc:'Detailed Description',facts:'Key Facts',group:'Group',
+    defaultTitle:'Skeleton Overview',
+    defaultDesc:'The human skeleton is the structural framework of the body. It consists of 206 bones that give the body shape, protect organs, and enable movement. The skeleton is divided into the Axial Skeleton and the Appendicular Skeleton. The axial skeleton includes the skull, vertebral column and thoracic cage; the appendicular skeleton includes the upper and lower limbs and their girdles. Bones are joined by joints, and muscle contraction produces movement. In addition, bone marrow produces blood cells and bone stores calcium and phosphorus.',
+    defaultFacts:['Total bones: 206 (adult)','Axial skeleton: 80','Appendicular skeleton: 126','Provides structural shape to the body','Protects vital organs like brain, heart and lungs','Works with muscles to enable movement','Produces blood cells in the bone marrow','Stores calcium and phosphorus'],
+    groups:{skull:'Skull',vertebral:'Vertebral Column',thoracic:'Thoracic Cage',upper_limb:'Upper Limb',hand:'Hand',pelvic:'Pelvic Girdle',lower_limb:'Lower Limb',foot:'Foot',cartilage:'Cartilage & Discs',teeth:'Teeth'}}
+};
+let LANG=localStorage.getItem('skel_lang')||'bn';
+
+/* ===== 2. BONE DB (detailed bilingual descriptions) ===== */
+const DB={};
+function add(key,grp,bnName,bnDesc,bnFacts,enName,enDesc,enFacts){
+  DB[key]={grp,bn:{name:bnName,desc:bnDesc,facts:bnFacts||[]},en:{name:enName,desc:enDesc,facts:enFacts||[]}};
+}
+/* ---------- SKULL ---------- */
+add('frontal_bone','skull',
+'ললাটাস্থি (Frontal Bone)',
+'কপালের বড়, চ্যাপ্টা ও বাঁকানো অস্থি। এটি করোটির সামনের অংশ গঠন করে, মস্তিষ্কের ফ্রন্টাল লোবকে রক্ষা করে এবং দুই চোখের কোটরের উপরের ছাদ (orbital roof) তৈরি করে। শিশুদের মাথার সামনের ফন্টানেল (soft spot) পরে এই অস্থি যুক্ত হয়ে বন্ধ হয়।',
+['সংখ্যা: ১টি (অজোড়)','অবস্থান: কপাল ও চোখের কোটরের উপরের অংশ','জোড়: করোনাল suture (পার্শ্বাস্থির সাথে)','বিশেষ: frontal sinus ধারণ করে','কার্য: মস্তিষ্ক ও চোখের সামনের অংশ সুরক্ষা'],
+'Frontal Bone',
+'The large, flat, curved bone of the forehead. It forms the front of the cranium, protects the frontal lobe of the brain, and creates the roof of the eye orbits. In infants the anterior fontanelle (soft spot) lies between the two halves and later fuses.',
+['Count: 1 (unpaired)','Location: Forehead and roof of eye orbits','Joint: Coronal suture (with parietal bones)','Special: Contains the frontal sinus','Function: Protects front of brain and eyes']);
+
+add('parietal_bone_l','skull',
+'পার্শ্বাস্থি (Parietal Bone - বাম)',
+'করোটির উপরের ও পাশের বাঁকানো চতুর্ভুজাকার অস্থি। বাম parietal bone ডান parietal bone-এর সাথে sagittal suture দিয়ে এবং frontal bone-এর সাথে করোনাল suture দিয়ে যুক্ত হয়। এটি মস্তিষ্কের parietal lobe-কে রক্ষা করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: মাথার উপরের বাম পাশ','জোড়: sagittal, coronal ও lambdoid suture','কার্য: মস্তিষ্কের parietal lobe সুরক্ষা'],
+'Parietal Bone (Left)',
+'The curved quadrilateral bone of the upper side of the cranium. The left parietal bone joins the right one at the sagittal suture and the frontal bone at the coronal suture. It protects the parietal lobe of the brain.',
+['Count: 2 (paired)','Location: Upper left side of head','Joints: Sagittal, coronal and lambdoid sutures','Function: Protects the parietal lobe']);
+
+add('parietal_bone_r','skull',
+'পার্শ্বাস্থি (Parietal Bone - ডান)',
+'করোটির উপরের ও পাশের ডান অস্থি। এটি ডান দিকের parietal lobe রক্ষা করে এবং sagittal, coronal ও lambdoid suture-এর মাধ্যমে প্রতিবেশী অস্থির সাথে যুক্ত থাকে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: মাথার উপরের ডান পাশ','জোড়: sagittal, coronal ও lambdoid suture','কার্য: মস্তিষ্কের parietal lobe সুরক্ষা'],
+'Parietal Bone (Right)',
+'The right upper-side bone of the cranium. It protects the right parietal lobe and joins neighbouring bones at the sagittal, coronal and lambdoid sutures.',
+['Count: 2 (paired)','Location: Upper right side of head','Joints: Sagittal, coronal and lambdoid sutures','Function: Protects the parietal lobe']);
+
+add('occipital_bone','skull',
+'পশ্চাৎকরোটি (Occipital Bone)',
+'মাথার পেছনের ও নিচের অস্থি। এর মাঝখানে থাকা বড় ছিদ্র (foramen magnum) দিয়ে মস্তিষ্ক থেকে স্নায়ুরজ্জু (spinal cord) নিচে নামে। এটি করোটির পেছনের অংশ গঠন করে, cerebellum-কে রক্ষা করে এবং প্রথম কশেরুকা (atlas)-এর সাথে যুক্ত হয়।',
+['সংখ্যা: ১টি (অজোড়)','অবস্থান: মাথার পেছনে ও নিচে','বিশেষ: Foramen magnum','জোড়: lambdoid suture','কার্য: cerebellum ও স্নায়ুরজ্জুর সংযোগস্থল রক্ষা'],
+'Occipital Bone',
+'The bone at the back and base of the head. The large opening in its centre (foramen magnum) allows the spinal cord to pass down from the brain. It forms the back of the cranium, protects the cerebellum, and joins the first vertebra (atlas).',
+['Count: 1 (unpaired)','Location: Back and base of the head','Special: Foramen magnum','Joint: Lambdoid suture','Function: Protects cerebellum and spinal cord junction']);
+
+add('temporal_bone_l','skull',
+'শঙ্খাস্থি (Temporal Bone - বাম)',
+'মাথার বাম পাশের জটিল অস্থি। এটি কান (মধ্যকর্ণ ও অন্তঃকর্ণ), ভারসাম্য অঙ্গ ধারণ করে; ম্যাস্টয়েড প্রসেস ও জাইগোমেটিক প্রসেস এতে অবস্থিত। Mandible-এর সাথে temporomandibular joint (TMJ) গঠন করে, যা চোয়াল নড়াচড়ায় সাহায্য করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: মাথার বাম পাশ','অংশ: ম্যাস্টয়েড, স্টাইলয়েড, পেট্রাস','বিশেষ: কান ও ভারসাম্য অঙ্গ ধারণ করে','জোড়: TMJ (চোয়ালের সাথে)'],
+'Temporal Bone (Left)',
+'The complex bone of the left side of the head. It houses the ear (middle and inner ear) and balance organs, and carries the mastoid and zygomatic processes. It forms the temporomandibular joint (TMJ) with the mandible, helping jaw movement.',
+['Count: 2 (paired)','Location: Left side of head','Parts: Mastoid, Styloid, Petrous','Special: Houses ear and balance organs','Joint: TMJ (with mandible)']);
+
+add('temporal_bone_r','skull',
+'শঙ্খাস্থি (Temporal Bone - ডান)',
+'মাথার ডান পাশের অস্থি। এটি কান ও ভারসাম্য অঙ্গ ধারণ করে, ম্যাস্টয়েড ও স্টাইলয়েড প্রসেস বহন করে এবং mandible-এর সাথে TMJ গঠন করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: মাথার ডান পাশ','অংশ: ম্যাস্টয়েড, স্টাইলয়েড, পেট্রাস','বিশেষ: কান ও ভারসাম্য অঙ্গ ধারণ করে'],
+'Temporal Bone (Right)',
+'The bone of the right side of the head. It houses the ear and balance organs, carries the mastoid and styloid processes, and forms the TMJ with the mandible.',
+['Count: 2 (paired)','Location: Right side of head','Parts: Mastoid, Styloid, Petrous','Special: Houses ear and balance organs']);
+
+add('sphenoid_bone','skull',
+'গবেষণাস্থি (Sphenoid Bone)',
+'প্রজাপতি আকৃতির জটিল অস্থি, করোটির কেন্দ্রে অবস্থিত। এটি প্রায় সব করোটির অস্থির সাথে যুক্ত থাকে বলে এটিকে "keystone of the skull" বলা হয়। এর центральной অংশে sella turcica (পিটুইটারি গ্রন্থির আসন) থাকে।',
+['সংখ্যা: ১টি (অজোড়)','অবস্থান: করোটির কেন্দ্র','বিশেষ: Keystone of the skull','ধারণ করে: sella turcica (পিটুইটারি গ্রন্থি)','জোড়: প্রায় সব করোটির অস্থির সাথে'],
+'Sphenoid Bone',
+'The complex, butterfly-shaped bone at the centre of the cranium. Because it articulates with almost every other cranial bone it is called the "keystone of the skull". Its central part carries the sella turcica, the seat of the pituitary gland.',
+['Count: 1 (unpaired)','Location: Centre of the cranium','Special: Keystone of the skull','Holds: Sella turcica (pituitary gland)','Joints: With almost all cranial bones']);
+
+add('ethmoid_bone','skull',
+'জালিকাস্থি (Ethmoid Bone)',
+'নাকের ছাদ (cribriform plate), চোখের কোটরের ভিতরের দেয়াল ও নাসিকা-পর্দার উপরের অংশ গঠনকারী হালকা, ছিদ্রযুক্ত অস্থি। ঘ্রাণ-স্নায়ু (olfactory nerve) এর ছিদ্র দিয়ে যাওয়ায় ঘ্রাণ অনুভূতিতে গুরুত্বপূর্ণ ভূমিকা রাখে।',
+['সংখ্যা: ১টি (অজোড়)','অবস্থান: নাকের ছাদ ও চোখের কোটরের মাঝে','অংশ: ক্রিব্রিফর্ম প্লেট, perpendicular plate','বিশেষ: ঘ্রাণ-স্নায়ুর পথ','কার্য: ঘ্রাণ অনুভূতি ও নাকের গঠন'],
+'Ethmoid Bone',
+'A light, perforated bone that forms the roof of the nose (cribriform plate), the inner wall of the eye orbits and the upper part of the nasal septum. Olfactory nerve fibres pass through its holes, so it plays a key role in the sense of smell.',
+['Count: 1 (unpaired)','Location: Between nasal roof and eye orbits','Parts: Cribriform plate, perpendicular plate','Special: Pathway of olfactory nerve','Function: Smell and nasal structure']);
+
+add('nasal_bone_l','skull',
+'নাসাস্থি (Nasal Bone - বাম)',
+'নাকের সেতু (bridge of the nose) গঠনকারী ছোট জোড়াযুক্ত অস্থি। বাম নাসাস্থি ডান নাসাস্থির সাথে এবং ললাটাস্থির সাথে যুক্ত হয়ে নাকের উপরের কঠিন অংশ তৈরি করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: নাকের সেতু','আকার: ছোট ও আয়তাকার','কার্য: নাকের উপরের গঠন'],
+'Nasal Bone (Left)',
+'A small paired bone forming the bridge of the nose. The left nasal bone joins the right nasal bone and the frontal bone to make the hard upper part of the nose.',
+['Count: 2 (paired)','Location: Bridge of the nose','Shape: Small and rectangular','Function: Upper nasal structure']);
+
+add('nasal_bone_r','skull',
+'নাসাস্থি (Nasal Bone - ডান)',
+'নাকের সেতুর ডান অস্থি। এটি ডান নাসাস্থির সাথে যুক্ত হয়ে নাকের উপরের কঠিন অংশ তৈরি করে এবং নাকের আকার নির্ধারণে ভূমিকা রাখে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: নাকের সেতু','আকার: ছোট ও আয়তাকার'],
+'Nasal Bone (Right)',
+'The right bone of the nasal bridge. It joins the left nasal bone to form the hard upper part of the nose and shapes the nose.',
+['Count: 2 (paired)','Location: Bridge of the nose','Shape: Small and rectangular']);
+
+add('lacrimal_bone_l','skull',
+'অশ্রুঅস্থি (Lacrimal Bone - বাম)',
+'চোখের কোটরের সামনের দিকের সবচেয়ে ছোট ও পাতলা অস্থি। এতে থাকা অশ্রু খাঁজ (lacrimal groove) দিয়ে অশ্রু নালি যায়, যা অশ্রু নাকের গহ্বরে নিয়ে যায়।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: চোখের কোটরের সামনের অংশ','আকার: মুখের ক্ষুদ্রতম অস্থি','বিশেষ: অশ্রু নালি ধারণ করে'],
+'Lacrimal Bone (Left)',
+'The smallest and thinnest bone at the front of the eye orbit. Its lacrimal groove carries the tear duct, which drains tears into the nasal cavity.',
+['Count: 2 (paired)','Location: Front of the eye orbit','Size: Smallest facial bone','Special: Houses the tear duct']);
+
+add('lacrimal_bone_r','skull',
+'অশ্রুঅস্থি (Lacrimal Bone - ডান)',
+'ডান চোখের কোটরের সামনের ছোট অস্থি। এটি অশ্রু নালি ধারণ করে এবং চোখের কোটরের ভিতরের দেয়াল গঠনে সাহায্য করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: চোখের কোটরের সামনের অংশ','আকার: মুখের ক্ষুদ্রতম অস্থি'],
+'Lacrimal Bone (Right)',
+'The small bone at the front of the right eye orbit. It houses the tear duct and helps form the inner wall of the orbit.',
+['Count: 2 (paired)','Location: Front of the eye orbit','Size: Smallest facial bone']);
+
+add('zygomatic_bone_l','skull',
+'গণ্ডাস্থি (Zygomatic Bone - বাম)',
+'গালের উঁচু অংশ (cheekbone) গঠনকারী অস্থি। এটি চোখের কোটরের নিচের ও বাইরের দেয়াল তৈরি করে এবং টেম্পোরাল অস্থির সাথে যুক্ত হয়ে zygomatic arch গঠন করে, যা চোয়ালের পেশি সংযুক্তির স্থান।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: গাল','অংশ: zygomatic arch','কার্য: গালের আকার ও চোখের কোটর গঠন'],
+'Zygomatic Bone (Left)',
+'The bone forming the prominence of the cheek (cheekbone). It makes the lower and outer wall of the eye orbit and joins the temporal bone to form the zygomatic arch, a site for jaw muscle attachment.',
+['Count: 2 (paired)','Location: Cheek','Part: Zygomatic arch','Function: Cheek shape and eye orbit formation']);
+
+add('zygomatic_bone_r','skull',
+'গণ্ডাস্থি (Zygomatic Bone - ডান)',
+'ডান গালের অস্থি। এটি চোখের কোটরের নিচের-বাইরের দেয়াল গঠন করে, zygomatic arch তৈরি করে এবং চোয়ালের পেশি সংযুক্তিতে সাহায্য করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: গাল','অংশ: zygomatic arch'],
+'Zygomatic Bone (Right)',
+'The right cheekbone. It forms the lower-outer wall of the eye orbit, makes the zygomatic arch, and helps attach jaw muscles.',
+['Count: 2 (paired)','Location: Cheek','Part: Zygomatic arch']);
+
+add('maxilla_l','skull',
+'ঊর্ধ্বচোয়ালাস্থি (Maxilla - বাম)',
+'উপরের চোয়ালের বাম অস্থি। এটি উপরের ১৬টি দাঁতের একটি অংশ ধারণ করে, শক্ত তালুর সামনের অংশ ও নাকের গহ্বরের মেঝে গঠন করে এবং maxillary sinus ধারণ করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: উপরের চোয়াল','ধারণ করে: উপরের দাঁতের বাম অংশ','বিশেষ: maxillary sinus','কার্য: চিবানো ও নাকের গঠন'],
+'Maxilla (Left)',
+'The left bone of the upper jaw. It holds the left part of the 16 upper teeth, forms the front of the hard palate and the floor of the nasal cavity, and contains the maxillary sinus.',
+['Count: 2 (paired)','Location: Upper jaw','Holds: Left part of upper teeth','Special: Maxillary sinus','Function: Chewing and nasal structure']);
+
+add('maxilla_r','skull',
+'ঊর্ধ্বচোয়ালাস্থি (Maxilla - ডান)',
+'উপরের চোয়ালের ডান অস্থি। এটি উপরের ডান দিকের দাঁত ধারণ করে, শক্ত তালু ও নাকের গহ্বরের মেঝে গঠন করে এবং maxillary sinus ধারণ করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: উপরের চোয়াল','ধারণ করে: উপরের দাঁতের ডান অংশ','বিশেষ: maxillary sinus'],
+'Maxilla (Right)',
+'The right bone of the upper jaw. It holds the right upper teeth, forms the hard palate and nasal floor, and contains the maxillary sinus.',
+['Count: 2 (paired)','Location: Upper jaw','Holds: Right part of upper teeth','Special: Maxillary sinus']);
+
+add('mandible','skull',
+'অধশ্চোয়ালাস্থি (Mandible)',
+'নিচের চোয়ালের অস্থি — করোটির একমাত্র চলনশীল অস্থি। এটি নিচের ১৬টি দাঁত ধারণ করে এবং TMJ (temporomandibular joint)-এর মাধ্যমে টেম্পোরাল অস্থির সাথে যুক্ত হয়ে চিবানো ও কথা বলায় সাহায্য করে।',
+['সংখ্যা: ১টি (অজোড়)','অবস্থান: নিচের চোয়াল','বিশেষ: করোটির একমাত্র চলনশীল অস্থি','ধারণ করে: নিচের ১৬টি দাঁত','জোড়: TMJ'],
+'Mandible',
+'The lower jaw bone — the only movable bone of the skull. It holds the 16 lower teeth and joins the temporal bone at the TMJ, enabling chewing and speech.',
+['Count: 1 (unpaired)','Location: Lower jaw','Special: Only movable skull bone','Holds: 16 lower teeth','Joint: TMJ']);
+
+add('palatine_bone_l','skull',
+'তাল্বাস্থি (Palatine Bone - বাম)',
+'শক্ত তালুর পেছনের অংশ ও নাকের গহ্বরের পাশের দেয়াল গঠনকারী ছোট জোড়াযুক্ত অস্থি। বাম তাল্বাস্থি ডানটির সাথে যুক্ত হয়ে তালুর পেছনের কঠিন অংশ তৈরি করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: শক্ত তালুর পেছনে','কার্য: তালু ও নাকের গহ্বর গঠন'],
+'Palatine Bone (Left)',
+'A small paired bone forming the back of the hard palate and the side wall of the nasal cavity. The left palatine bone joins the right one to make the hard rear palate.',
+['Count: 2 (paired)','Location: Back of the hard palate','Function: Palate and nasal cavity structure']);
+
+add('palatine_bone_r','skull',
+'তাল্বাস্থি (Palatine Bone - ডান)',
+'শক্ত তালুর পেছনের ডান অংশ ও নাকের গহ্বরের ডান দেয়াল গঠনকারী অস্থি।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: শক্ত তালুর পেছনে'],
+'Palatine Bone (Right)',
+'The right bone forming the back of the hard palate and the right wall of the nasal cavity.',
+['Count: 2 (paired)','Location: Back of the hard palate']);
+
+add('inferior_nasal_concha_l','skull',
+'অধস্থ নাসিকা-শঙ্খ (Inferior Nasal Concha - বাম)',
+'নাকের ভিতরের পাশের দেয়াল থেকে বেরিয়ে থাকা বাঁকা অস্থি। এটি নাকের ভিতরের বাতাসকে ঘূর্ণায়মান করে, গরম ও আর্দ্র করে এবং ধুলা-কণা ছেঁকে ফেলে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: নাকের ভিতরের বাম পাশ','কার্য: বাতাস গরম, আর্দ্র ও পরিশোধিত করা'],
+'Inferior Nasal Concha (Left)',
+'A curved bone projecting from the left inner wall of the nose. It swirls, warms and humidifies inhaled air and filters dust particles.',
+['Count: 2 (paired)','Location: Left inside of nose','Function: Warms, humidifies and filters air']);
+
+add('inferior_nasal_concha_r','skull',
+'অধস্থ নাসিকা-শঙ্খ (Inferior Nasal Concha - ডান)',
+'নাকের ভিতরের ডান পাশের বাঁকা অস্থি। এটি শ্বাসের বাতাস গরম, আর্দ্র ও পরিশোধিত করতে সাহায্য করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: নাকের ভিতরের ডান পাশ','কার্য: বাতাস গরম ও আর্দ্র করা'],
+'Inferior Nasal Concha (Right)',
+'The curved bone on the right inner wall of the nose. It helps warm, humidify and filter inhaled air.',
+['Count: 2 (paired)','Location: Right inside of nose','Function: Warms and humidifies air']);
+
+add('vomer','skull',
+'নাসিকা-ফলক (Vomer)',
+'নাকের মধ্যস্থ পর্দা (nasal septum)-এর নিচের অংশ গঠনকারী পাতলা, হালকা চেঁচানির মতো অস্থি। এটি নাকের দুই গহ্বরকে মাঝখান থেকে আলাদা করে।',
+['সংখ্যা: ১টি (অজোড়)','অবস্থান: নাকের মধ্যস্থ পর্দার নিচে','আকৃতি: হালকা চেঁচানি','কার্য: নাকের দুই গহ্বর আলাদা রাখা'],
+'Vomer',
+'A thin, plow-shaped bone forming the lower part of the nasal septum. It separates the two nasal cavities in the midline.',
+['Count: 1 (unpaired)','Location: Lower nasal septum','Shape: Plow-shaped','Function: Separates the two nasal cavities']);
+
+add('malleus_l','skull',
+'হাতুড়ি অস্থি (Malleus - বাম)',
+'মধ্যকর্ণের তিনটি ক্ষুদ্র অস্থির (ossicles) প্রথমটি। এটি টাইমপ্যানিক মেমব্রেনের সাথে যুক্ত থেকে শব্দের কম্পন গ্রহণ করে incus-এ পাঠায়, ফলে শব্দের তীব্রতা বাড়ে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: বাম মধ্যকর্ণ','দেহের ক্ষুদ্রতম অস্থিগুলোর একটি','কার্য: শব্দ কম্পন সঞ্চালন'],
+'Malleus (Left)',
+'The first of the three tiny middle-ear ossicles. Attached to the tympanic membrane, it receives sound vibrations and passes them to the incus, amplifying the sound.',
+['Count: 2 (paired)','Location: Left middle ear','Among the smallest bones in the body','Function: Transmits sound vibration']);
+
+add('malleus_r','skull',
+'হাতুড়ি অস্থি (Malleus - ডান)',
+'ডান মধ্যকর্ণের প্রথম অস্থি। এটি টাইমপ্যানিক মেমব্রেন থেকে কম্পন নিয়ে incus-এ পাঠায়।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: ডান মধ্যকর্ণ','কার্য: শব্দ কম্পন সঞ্চালন'],
+'Malleus (Right)',
+'The first ossicle of the right middle ear. It takes vibration from the tympanic membrane and passes it to the incus.',
+['Count: 2 (paired)','Location: Right middle ear','Function: Transmits sound vibration']);
+
+add('incus_l','skull',
+'নিহাই অস্থি (Incus - বাম)',
+'মধ্যকর্ণের মধ্যস্থ অস্থি। এটি malleus থেকে কম্পন নিয়ে stapes-এ পাঠায়; তিনটি অস্থির মাঝে সেতুবন্ধনের কাজ করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: বাম মধ্যকর্ণ','কার্য: malleus ও stapes-এর মধ্যে সংযোগ'],
+'Incus (Left)',
+'The middle ossicle of the middle ear. It receives vibration from the malleus and passes it to the stapes, acting as a bridge between them.',
+['Count: 2 (paired)','Location: Left middle ear','Function: Connects malleus and stapes']);
+
+add('incus_r','skull',
+'নিহাই অস্থি (Incus - ডান)',
+'ডান মধ্যকর্ণের মধ্যস্থ অস্থি। এটি malleus ও stapes-এর মধ্যে সংযোগ রক্ষা করে শব্দ সঞ্চালনে সাহায্য করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: ডান মধ্যকর্ণ','কার্য: malleus ও stapes-এর সংযোগ'],
+'Incus (Right)',
+'The middle ossicle of the right middle ear. It connects the malleus and stapes and helps transmit sound.',
+['Count: 2 (paired)','Location: Right middle ear','Function: Connects malleus and stapes']);
+
+add('stapes_l','skull',
+'রেকাব অস্থি (Stapes - বাম)',
+'দেহের সবচেয়ে ছোট ও হালকা অস্থি, রেকাবের আকৃতির। এটি incus থেকে কম্পন নিয়ে অন্তঃকর্ণের oval window-এ পাঠায়, যেখানে শব্দ তরঙ্গে রূপান্তরিত হয়।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: বাম মধ্যকর্ণ','দেহের ক্ষুদ্রতম ও হালকা অস্থি','কার্য: শব্দ অন্তঃকর্ণে প্রেরণ'],
+'Stapes (Left)',
+'The smallest and lightest bone in the body, shaped like a stirrup. It takes vibration from the incus and delivers it to the oval window of the inner ear, where sound becomes fluid waves.',
+['Count: 2 (paired)','Location: Left middle ear','Smallest and lightest bone','Function: Sends sound to inner ear']);
+
+add('stapes_r','skull',
+'রেকাব অস্থি (Stapes - ডান)',
+'ডান মধ্যকর্ণের ক্ষুদ্রতম অস্থি। এটি শব্দ কম্পন অন্তঃকর্ণে পাঠায়।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: ডান মধ্যকর্ণ','দেহের ক্ষুদ্রতম ও হালকা অস্থি'],
+'Stapes (Right)',
+'The smallest ossicle of the right middle ear. It sends sound vibration to the inner ear.',
+['Count: 2 (paired)','Location: Right middle ear','Smallest and lightest bone']);
+
+add('hyoid_bone','skull',
+'হায়য়েড অস্থি (Hyoid Bone)',
+'ঘাড়ের সামনের U-আকৃতির অস্থি। এটি জিহ্বার পেশি ও উপরের শ্বাসনালির কাঠামোকে ধারণ করে; গিলে ফেলা ও কথা বলায় সাহায্য করে। অন্য কোনো অস্থির সাথে সরাসরি যুক্ত নয় বলে এটি একমাত্র "floating bone"।',
+['সংখ্যা: ১টি (অজোড়)','অবস্থান: ঘাড়ের সামনে, চোয়ালের নিচে','বিশেষ: একমাত্র floating bone','কার্য: জিহ্বা ও গলার পেশি ধারণ'],
+'Hyoid Bone',
+'The U-shaped bone at the front of the neck. It anchors the tongue muscles and the upper airway, helping swallowing and speech. It is the only "floating bone" not directly attached to any other bone.',
+['Count: 1 (unpaired)','Location: Front of neck, below jaw','Special: Only floating bone','Function: Anchors tongue and throat muscles']);
+
+/* ---------- VERTEBRAL COLUMN ---------- */
+add('vertebra_c1_atlas','vertebral',
+'প্রথম সার্ভিক্যাল কশেরুকা (Atlas, C1)',
+'মেরুদণ্ডের প্রথম ও সবচেয়ে উপরের কশেরুকা। এর নাম গ্রিক টাইটান Atlas-এর নামে, কারণ এটি করোটিকে বহন করে। এতে vertebral body থাকে না; এটি করোটির occipital condyle-এর সাথে যুক্ত হয়ে মাথা সামনে-পেছনে ঝোঁকাতে সাহায্য করে।',
+['অবস্থান: C1 (মেরুদণ্ডের শীর্ষে)','বিশেষ: করোটি বহনকারী, body অনুপস্থিত','জোড়: atlanto-occipital joint','কার্য: মাথা সামনে-পেছনে নড়ানো'],
+'Atlas (C1)',
+'The first and topmost vertebra. Named after the Greek Titan Atlas because it supports the skull. It has no vertebral body; it joins the occipital condyles of the skull and allows the head to nod forward and back.',
+['Location: C1 (top of spine)','Special: Supports skull, no body','Joint: Atlanto-occipital joint','Function: Nodding movement of head']);
+
+add('vertebra_c2_axis','vertebral',
+'দ্বিতীয় সার্ভিক্যাল কশেরুকা (Axis, C2)',
+'দ্বিতীয় কশেরুকা। এর ওপরের দিকে থাকা দাঁতের মতো 돌기 (dens বা odontoid process) atlas-এর সাথে যুক্ত হয়ে মাথা ডানে-বামে ঘোরাতে সাহায্য করে।',
+['অবস্থান: C2','বিশেষ: Odontoid process (dens)','জোড়: atlanto-axial joint','কার্য: মাথা ডানে-বামে ঘোরানো'],
+'Axis (C2)',
+'The second vertebra. Its tooth-like projection (dens or odontoid process) joins the atlas and enables the head to rotate side to side.',
+['Location: C2','Special: Odontoid process (dens)','Joint: Atlanto-axial joint','Function: Rotating the head']);
+
+for(let i=3;i<=7;i++){
+  add('vertebra_c'+i,'vertebral',
+  `${i}নং সার্ভিক্যাল কশেরুকা (C${i})`,
+  `সার্ভিক্যাল মেরুদণ্ডের ${i}নং কশেরুকা। ঘাড়ের নড়াচড়া সম্ভব করে এবং মেরুদণ্ডের মধ্য দিয়ে যাওয়া স্নায়ুরজ্জুকে রক্ষা করে। C${i} কশেরুকার transverse process-এ vertebral artery যায়।`,
+  ['অবস্থান: C'+i,'শ্রেণি: সার্ভিক্যাল (৭টি)','কার্য: ঘাড় নড়াচড়া ও স্নায়ুরজ্জু সুরক্ষা'],
+  `Cervical Vertebra C${i}`,
+  `The ${i}th vertebra of the cervical spine. It enables neck movement and protects the spinal cord passing through the vertebral canal. The vertebral artery passes through the transverse process of C${i}.`,
+  ['Location: C'+i,'Class: Cervical (7 total)','Function: Neck movement and spinal cord protection']);
+}
+for(let i=1;i<=12;i++){
+  add('vertebra_t'+i,'vertebral',
+  `${i}নং থোরাসিক কশেরুকা (T${i})`,
+  `থোরাসিক মেরুদণ্ডের ${i}নং কশেরুকা। এটি ${i}নং পাঁজরের সাথে যুক্ত হয়ে বক্ষপিঞ্জর গঠনে অংশ নেয় এবং বুকের অঙ্গগুলোকে রক্ষা করে।`,
+  ['অবস্থান: T'+i,'শ্রেণি: থোরাসিক (১২টি)','জোড়: '+i+'নং পাঁজরের সাথে','কার্য: বক্ষপিঞ্জর গঠন ও স্নায়ুরজ্জু সুরক্ষা'],
+  `Thoracic Vertebra T${i}`,
+  `The ${i}th vertebra of the thoracic spine. It articulates with rib number ${i} to form the thoracic cage and protects the chest organs.`,
+  ['Location: T'+i,'Class: Thoracic (12 total)','Joint: With rib '+i,'Function: Thoracic cage and spinal cord protection']);
+}
+for(let i=1;i<=5;i++){
+  add('vertebra_l'+i,'vertebral',
+  `${i}নং লাম্বার কশেরুকা (L${i})`,
+  `লাম্বার মেরুদণ্ডের ${i}নং কশেরুকা। এগুলো সবচেয়ে বড় ও মজবুত কশেরুকা, যা দেহের উপরের অংশের ভার বহন করে এবং কোমর নড়াচড়া সম্ভব করে।`,
+  ['অবস্থান: L'+i,'শ্রেণি: লাম্বার (৫টি)','কার্য: ভার বহন ও কোমর নড়াচড়া'],
+  `Lumbar Vertebra L${i}`,
+  `The ${i}th vertebra of the lumbar spine. These are the largest and strongest vertebrae; they bear the weight of the upper body and allow lower-back movement.`,
+  ['Location: L'+i,'Class: Lumbar (5 total)','Function: Weight bearing and lower-back movement']);
+}
+add('sacrum','vertebral',
+'ত্রিকাস্থি (Sacrum)',
+'৫টি স্যাক্রাল কশেরুকা প্রাপ্তবয়স্ক অবস্থায় যুক্ত হয়ে ত্রিকোণাকার একটি অস্থি গঠন করে। এটি শ্রোণির দুই হিপ বোনের মাঝখানে অবস্থান করে এবং মেরুদণ্ডের ভার শ্রোণিতে সঞ্চালন করে।',
+['সংখ্যা: ৫টি সংযুক্ত কশেরুকা','অবস্থান: শ্রোণির মাঝখানে','জোড়: sacroiliac joint','কার্য: ভার শ্রোণিতে সঞ্চালন'],
+'Sacrum',
+'Five sacral vertebrae fuse in adulthood to form a triangular bone. It sits between the two hip bones of the pelvis and transmits the weight of the spine to the pelvis.',
+['Count: 5 fused vertebrae','Location: Centre of the pelvis','Joint: Sacroiliac joint','Function: Transfers weight to pelvis']);
+
+add('coccyx','vertebral',
+'অনুত্রিকাস্থি (Coccyx)',
+'মেরুদণ্ডের একেবারে শেষাংশ, যা ৪টি সংযুক্ত ক্ষুদ্র কশেরুকা নিয়ে গঠিত। একে "tailbone" বলা হয়; শ্রোণির তলদেশের পেশি ও লিগামেন্ট এতে সংযুক্ত থাকে।',
+['সংখ্যা: ৪টি সংযুক্ত কশেরুকা','অবস্থান: মেরুদণ্ডের শেষ প্রান্ত','ডাকনাম: Tailbone','কার্য: শ্রোণির পেশি-লিগামেন্ট সংযুক্তি'],
+'Coccyx',
+'The very end of the vertebral column, formed by 4 fused small vertebrae. Called the "tailbone", it anchors pelvic floor muscles and ligaments.',
+['Count: 4 fused vertebrae','Location: End of spine','Nickname: Tailbone','Function: Anchors pelvic muscles and ligaments']);
+
+/* ---------- THORACIC CAGE ---------- */
+for(let i=1;i<=12;i++){
+  const n=i,pad=String(i).padStart(2,'0');
+  let catBn,catEn,extraBn,extraEn;
+  if(i<=7){catBn='প্রকৃত পাঁজর';catEn='True rib';extraBn='costal cartilage-এর মাধ্যমে সরাসরি স্টার্নামের সাথে যুক্ত';extraEn='attaches directly to the sternum through costal cartilage';}
+  else if(i<=10){catBn='মিথ্যা পাঁজর';catEn='False rib';extraBn='costal cartilage-এর মাধ্যমে পরোক্ষভাবে স্টার্নামের সাথে যুক্ত';extraEn='attaches indirectly to the sternum through costal cartilage';}
+  else{catBn='ভাসমান পাঁজর';catEn='Floating rib';extraBn='সামনে স্টার্নামের সাথে যুক্ত নয়';extraEn='not attached to the sternum in front';}
+  add(`rib_${pad}_l`,'thoracic',
+  `${n}নং পাঁজর (Rib ${n} - বাম)`,
+  `বুকের বাম পাশের ${n}নং পাঁজর। এটি ${catBn} — ${extraBn}। এটি ফুসফুস ও হৃদয়কে রক্ষা করে এবং শ্বাস-প্রশ্বাসে বুকের আয়তন বদলে সাহায্য করে।`,
+  ['শ্রেণি: '+catBn,'অবস্থান: বুকের বাম পাশ','কার্য: বুকের অঙ্গ সুরক্ষা ও শ্বাস-প্রশ্বাসে সহায়তা'],
+  `Rib ${n} (Left)`,
+  `The ${n}th rib on the left side of the chest. It is a ${catEn} — ${extraEn}. It protects the lungs and heart and helps change chest volume during breathing.`,
+  ['Class: '+catEn,'Location: Left side of chest','Function: Protects chest organs and aids breathing']);
+  add(`rib_${pad}_r`,'thoracic',
+  `${n}নং পাঁজর (Rib ${n} - ডান)`,
+  `বুকের ডান পাশের ${n}নং পাঁজর। এটি ${catBn} — ${extraBn}। এটি ফুসফুস ও হৃদয়কে রক্ষা করে এবং শ্বাস-প্রশ্বাসে বুকের আয়তন বদলে সাহায্য করে।`,
+  ['শ্রেণি: '+catBn,'অবস্থান: বুকের ডান পাশ','কার্য: বুকের অঙ্গ সুরক্ষা ও শ্বাস-প্রশ্বাসে সহায়তা'],
+  `Rib ${n} (Right)`,
+  `The ${n}th rib on the right side of the chest. It is a ${catEn} — ${extraEn}. It protects the lungs and heart and helps change chest volume during breathing.`,
+  ['Class: '+catEn,'Location: Right side of chest','Function: Protects chest organs and aids breathing']);
+}
+add('sternum_manubrium','thoracic',
+'স্টার্নামের ম্যানুব্রিয়াম (Manubrium)',
+'স্টার্নামের উপরের চওড়া অংশ। এটি clavicle ও প্রথম পাঁজরের সাথে যুক্ত হয়ে বুকের উপরের কাঠামো গঠন করে। এর উপরের খাঁজে (suprasternal notch) trachea স্পর্শ করা যায়।',
+['অবস্থান: স্টার্নামের উপরে','জোড়: clavicle ও ১ম পাঁজর','বিশেষ: suprasternal notch'],
+'Manubrium',
+'The broad upper part of the sternum. It joins the clavicles and the first ribs to form the upper chest framework. The trachea can be felt at its suprasternal notch.',
+['Location: Top of sternum','Joints: Clavicle and 1st rib','Special: Suprasternal notch']);
+
+add('sternum_body','thoracic',
+'স্টার্নামের দেহ (Sternum Body)',
+'স্টার্নামের মাঝখানের লম্বা অংশ। এটি ২য় থেকে ৭ম পাঁজরের কার্টিলেজের সাথে যুক্ত হয়ে বুকের সামনের দেয়াল গঠন করে এবং হৃদয়কে রক্ষা করে।',
+['অবস্থান: বুকের মাঝখানে','জোড়: ২য়–৭ম কস্টাল কার্টিলেজ','কার্য: হৃদয় সুরক্ষা ও বুকের সামনের দেয়াল'],
+'Sternum Body',
+'The long middle part of the sternum. It joins the costal cartilages of ribs 2–7 to form the front wall of the chest and protect the heart.',
+['Location: Centre of chest','Joints: Costal cartilages 2–7','Function: Protects heart and forms chest wall']);
+
+add('sternum_xiphoid_process','thoracic',
+'স্টার্নামের জাইফয়েড (Xiphoid Process)',
+'স্টার্নামের একেবারে নিচের ছোট, ত্রিকোণ অংশ। শিশুদের ক্ষেত্রে এটি তরুণাস্থিময় থাকে এবং বয়স বাড়লে ধীরে ধীরে অস্থিতে পরিণত হয়। এটি ডায়াফ্রাম ও পেটের পেশির সংযুক্তির স্থান।',
+['অবস্থান: স্টার্নামের নিচে','শিশুতে: তরুণাস্থিময়','কার্য: ডায়াফ্রাম ও পেটের পেশি সংযুক্তি'],
+'Xiphoid Process',
+'The small triangular lower end of the sternum. In children it is cartilaginous and ossifies gradually with age. It anchors the diaphragm and abdominal muscles.',
+['Location: Bottom of sternum','In children: Cartilaginous','Function: Anchors diaphragm and abdominal muscles']);
+
+/* ---------- PECTORAL GIRDLE & UPPER LIMB ---------- */
+add('clavicle_l','upper_limb',
+'কণ্ঠাস্থি (Clavicle - বাম)',
+'কাঁধের সামনের দিকের S-আকৃতির অস্থি। এটি স্টার্নামের manubrium-এর সাথে এবং scapula-এর acromion-এর সাথে যুক্ত হয়ে কাঁধকে বুকের সাথে সংযুক্ত করে। এটি দেহের একমাত্র অনুভূমিক দীর্ঘ অস্থি।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: কাঁধের সামনে','জোড়: sternum ও scapula','বিশেষ: একমাত্র অনুভূমিক দীর্ঘ অস্থি'],
+'Clavicle (Left)',
+'The S-shaped bone at the front of the shoulder. It joins the manubrium of the sternum and the acromion of the scapula, connecting the shoulder to the chest. It is the only horizontal long bone in the body.',
+['Count: 2 (paired)','Location: Front of shoulder','Joints: Sternum and scapula','Special: Only horizontal long bone']);
+
+add('clavicle_r','upper_limb',
+'কণ্ঠাস্থি (Clavicle - ডান)',
+'ডান কাঁধের সামনের S-আকৃতির অস্থি। এটি স্টার্নাম ও স্ক্যাপুলার মধ্যে সেতুবন্ধন করে এবং কাঁধকে স্থিতিশীল রাখে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: কাঁধের সামনে','জোড়: sternum ও scapula'],
+'Clavicle (Right)',
+'The S-shaped bone at the front of the right shoulder. It bridges the sternum and scapula and stabilises the shoulder.',
+['Count: 2 (paired)','Location: Front of shoulder','Joints: Sternum and scapula']);
+
+add('scapula_l','upper_limb',
+'অংশফলক (Scapula - বাম)',
+'পিঠের উপরের দিকে থাকা বড় ত্রিকোণ, চ্যাপ্টা অস্থি। এটি পাঁজরের ওপর ভাসমান অবস্থায় থাকে এবং humerus-এর সাথে glenoid cavity দিয়ে কাঁধের জয়েন্ট (shoulder joint) গঠন করে। এতে scapular spine ও acromion আছে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: পিঠের উপরের বাম দিকে','জোড়: humerus ও clavicle','বিশেষ: glenoid cavity, acromion'],
+'Scapula (Left)',
+'The large triangular flat bone at the upper back. It glides over the ribs and forms the shoulder joint with the humerus through the glenoid cavity. It carries the scapular spine and acromion.',
+['Count: 2 (paired)','Location: Upper left back','Joints: Humerus and clavicle','Special: Glenoid cavity, acromion']);
+
+add('scapula_r','upper_limb',
+'অংশফলক (Scapula - ডান)',
+'পিঠের উপরের ডান দিকের ত্রিকোণ অস্থি। এটি কাঁধের জয়েন্ট গঠন করে এবং কাঁধের পেশি সংযুক্তির স্থান হিসেবে কাজ করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: পিঠের উপরের ডান দিকে','জোড়: humerus ও clavicle'],
+'Scapula (Right)',
+'The triangular bone at the upper right back. It forms the shoulder joint and provides attachment for shoulder muscles.',
+['Count: 2 (paired)','Location: Upper right back','Joints: Humerus and clavicle']);
+
+add('humerus_l','upper_limb',
+'প্রগণ্ডাস্থি (Humerus - বাম)',
+'ঊর্ধ্ব বাহুর দীর্ঘ, শক্তিশালী অস্থি। এর উপরের মাথা scapula-এর glenoid cavity-তে যুক্ত হয়ে কাঁধের জয়েন্ট এবং নিচের মাথা radius ও ulna-এর সাথে যুক্ত হয়ে কনুইয়ের জয়েন্ট গঠন করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: বাম ঊর্ধ্ব বাহু','জোড়: scapula, radius, ulna','কার্য: বাহু নড়াচড়া ও ভার বহন'],
+'Humerus (Left)',
+'The long, strong bone of the upper arm. Its upper head joins the glenoid cavity of the scapula at the shoulder joint, and its lower end joins the radius and ulna at the elbow.',
+['Count: 2 (paired)','Location: Left upper arm','Joints: Scapula, radius, ulna','Function: Arm movement and weight bearing']);
+
+add('humerus_r','upper_limb',
+'প্রগণ্ডাস্থি (Humerus - ডান)',
+'ডান ঊর্ধ্ব বাহুর দীর্ঘ অস্থি। এটি কাঁধ ও কনুইয়ের জয়েন্ট গঠন করে এবং বাহুর পেশি সংযুক্তির স্থান হিসেবে কাজ করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: ডান ঊর্ধ্ব বাহু','জোড়: scapula, radius, ulna'],
+'Humerus (Right)',
+'The long bone of the right upper arm. It forms the shoulder and elbow joints and anchors arm muscles.',
+['Count: 2 (paired)','Location: Right upper arm','Joints: Scapula, radius, ulna']);
+
+add('radius_l','upper_limb',
+'আরক্তাস্থি (Radius - বাম)',
+'প্রকোষ্ঠের বাইরের (বুড়ো আঙুলের দিকের) অস্থি। এটি ulna-এর সাথে যুক্ত থেকে হাতেরPronation/supination (ঘোরানো) নড়াচড়া সম্ভব করে এবং কব্জিতে scapholunate অস্থির সাথে যুক্ত হয়।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: প্রকোষ্ঠের বাইরের দিক','জোড়: humerus, ulna, carpal','কার্য: হাত ঘোরানো ও কব্জির নড়াচড়া'],
+'Radius (Left)',
+'The outer (thumb-side) bone of the forearm. It works with the ulna to allow pronation/supination of the hand and joins the carpal bones at the wrist.',
+['Count: 2 (paired)','Location: Outer forearm','Joints: Humerus, ulna, carpals','Function: Forearm rotation and wrist movement']);
+
+add('radius_r','upper_limb',
+'আরক্তাস্থি (Radius - ডান)',
+'ডান প্রকোষ্ঠের বাইরের অস্থি। এটি হাতের ঘোরানো নড়াচড়া এবং কব্জির জয়েন্টে ভূমিকা রাখে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: প্রকোষ্ঠের বাইরের দিক','জোড়: humerus, ulna, carpal'],
+'Radius (Right)',
+'The outer bone of the right forearm. It enables hand rotation and plays a role in the wrist joint.',
+['Count: 2 (paired)','Location: Outer forearm','Joints: Humerus, ulna, carpals']);
+
+add('ulna_l','upper_limb',
+'অলাস্থি (Ulna - বাম)',
+'প্রকোষ্ঠের ভিতরের (কনিষ্ঠার দিকের) অস্থি। এর উপরের মাথা humerus-এর সাথে যুক্ত হয়ে কনুইয়ের জয়েন্ট (hinge joint) গঠন করে, যা বাহু ভাঁজ ও সোজা করতে দেয়।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: প্রকোষ্ঠের ভিতরের দিক','জোড়: humerus, radius, carpal','কার্য: কনুই ভাঁজ ও সোজা করা'],
+'Ulna (Left)',
+'The inner (little-finger-side) bone of the forearm. Its upper end joins the humerus to form the elbow (hinge joint), allowing the arm to bend and straighten.',
+['Count: 2 (paired)','Location: Inner forearm','Joints: Humerus, radius, carpals','Function: Bending and straightening elbow']);
+
+add('ulna_r','upper_limb',
+'অলাস্থি (Ulna - ডান)',
+'ডান প্রকোষ্ঠের ভিতরের অস্থি। এটি কনুইয়ের জয়েন্ট গঠন করে এবং বাহু ভাঁজ-সোজা করতে সাহায্য করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: প্রকোষ্ঠের ভিতরের দিক','জোড়: humerus, radius, carpal'],
+'Ulna (Right)',
+'The inner bone of the right forearm. It forms the elbow joint and helps bend and straighten the arm.',
+['Count: 2 (paired)','Location: Inner forearm','Joints: Humerus, radius, carpals']);
+
+/* ---------- CARPALS ---------- */
+const carpals=[
+ ['scaphoid','নৌকাস্থি (Scaphoid)','Scaphoid','কব্জির নিচের সারিতে থাকা নৌকার মতো বাঁকা কার্পাল অস্থি। এটি radius-এর সাথে যুক্ত হয়ে কব্জির জয়েন্ট গঠন করে এবং হাতের ওজন বহন করে।','The boat-shaped carpal bone in the lower row of the wrist. It joins the radius to form the wrist joint and bears the weight of the hand.'],
+ ['lunate','চন্দ্রাস্থি (Lunate)','Lunate','অর্ধচন্দ্রাকার কার্পাল অস্থি, যা radius ও capitate-এর মাঝখানে থাকে। কব্জির কেন্দ্রীয় অক্ষ গঠনে গুরুত্বপূর্ণ।','The crescent-shaped carpal bone lying between the radius and capitate. It is important in forming the central axis of the wrist.'],
+ ['pisiform','মটরাস্থি (Pisiform)','Pisiform','কব্জির সবচেয়ে ছোট, মটরের মতো গোল কার্পাল অস্থি। এটি tendon-এর ভিতরে গঠিত sesamoid bone এবং flexor carpi ulnaris পেশির সংযুক্তিস্থল।','The smallest, pea-shaped carpal bone. It is a sesamoid bone formed inside a tendon and anchors the flexor carpi ulnaris muscle.'],
+ ['trapezium','চতুর্ভুজাস্থি (Trapezium)','Trapezium','বুড়ো আঙুলের গোড়ায় থাকা কার্পাল অস্থি। এটি প্রথম metacarpal-এর সাথে যুক্ত হয়ে বুড়ো আঙুলের স্যাডল জয়েন্ট (saddle joint) গঠন করে, যা বুড়ো আঙুলকে বিপরীত দিকে নড়াতে দেয়।','The carpal bone at the base of the thumb. It joins the first metacarpal to form the thumb saddle joint, allowing opposition of the thumb.'],
+ ['trapezoid','চতুর্ভুজাস্থি (Trapezoid)','Trapezoid','কব্জির দ্বিতীয় সারিতে থাকা ছোট, চতুর্ভুজাকার কার্পাল অস্থি। এটি দ্বিতীয় metacarpal-এর সাথে যুক্ত হয়।','A small quadrilateral carpal bone in the second row of the wrist. It joins the second metacarpal.'],
+ ['capitate','প্রধানাস্থি (Capitate)','Capitate','কব্জির সবচেয়ে বড় কার্পাল অস্থি, যা হাতের মাঝখানে থাকে। এটি তৃতীয় metacarpal-এর সাথে যুক্ত হয়ে হাতের কেন্দ্রীয় কাঠামো গঠন করে।','The largest carpal bone, located in the centre of the wrist. It joins the third metacarpal and forms the central framework of the hand.'],
+ ['hamate','হুকাস্থি (Hamate)','Hamate','হুক-আকৃতির কার্পাল অস্থি, যার hook-এর মতো 돌기가 ভলার দিকে বেরিয়ে থাকে। এটি চতুর্থ ও পঞ্চম metacarpal-এর সাথে যুক্ত হয়।','The hook-shaped carpal bone whose hook projects toward the palm. It joins the fourth and fifth metacarpals.']
+];
+for(const [k,bn,en,bd,ed] of carpals){
+  for(const s of ['l','r']){
+    const S=s==='l'?'বাম':'ডান',SE=s==='l'?'Left':'Right';
+    add(`${k}_${s}`,'hand',`${bn} - ${S}`,`${bd} (${S} হাতের কার্পাল অস্থি)`,['কার্পাল অস্থি','মোট ৮টি কার্পালের একটি'],`${en} (${SE})`,`${ed} (Carpal bone of the ${SE.toLowerCase()} hand)`,['Carpal bone','One of the 8 carpals']);
   }
+}
+
+/* ---------- PELVIC ---------- */
+add('hip_bone_l','pelvic',
+'শ্রোণাস্থি (Hip Bone - বাম)',
+'শ্রোণি গার্ডলের বাম দিকের বড়, অনিয়মিত অস্থি। এটি ilium, ischium ও pubis — এই তিনটি অস্থি যুক্ত হয়ে গঠিত। এটি sacrum-এর সাথে sacroiliac joint এবং femur-এর সাথে hip joint গঠন করে; দেহের ভার নিম্ন অঙ্গে সঞ্চালন করে।',
+['সংখ্যা: ২টি (জোড়া)','অংশ: Ilium, Ischium, Pubis','জোড়: sacrum ও femur','কার্য: ভার বহন ও শ্রোণি গহ্বর সুরক্ষা'],
+'Hip Bone (Left)',
+'The large irregular bone of the left pelvic girdle, formed by the fusion of ilium, ischium and pubis. It forms the sacroiliac joint with the sacrum and the hip joint with the femur, transmitting body weight to the lower limb.',
+['Count: 2 (paired)','Parts: Ilium, Ischium, Pubis','Joints: Sacrum and femur','Function: Weight bearing and pelvic protection']);
+
+add('hip_bone_r','pelvic',
+'শ্রোণাস্থি (Hip Bone - ডান)',
+'শ্রোণি গার্ডলের ডান অস্থি; ilium, ischium ও pubis-এর সংযুক্ত রূপ। এটি sacrum ও femur-এর সাথে যুক্ত হয়ে দেহের ভার নিচের দিকে সঞ্চালন করে।',
+['সংখ্যা: ২টি (জোড়া)','অংশ: Ilium, Ischium, Pubis','জোড়: sacrum ও femur'],
+'Hip Bone (Right)',
+'The right bone of the pelvic girdle; a fusion of ilium, ischium and pubis. It joins the sacrum and femur to transfer body weight downward.',
+['Count: 2 (paired)','Parts: Ilium, Ischium, Pubis','Joints: Sacrum and femur']);
+
+add('pubic_symphysis','pelvic',
+'শ্রোণি-সন্ধি (Pubic Symphysis)',
+'দুই হিপ বোনের pubis অংশের মাঝখানের তরুণাস্থিময় সন্ধি। এটি সামান্য নড়াচড়া করতে পারে এবং মহিলাদের প্রসবের সময় শ্রোণি গহ্বর প্রসারণে সাহায্য করে।',
+['ধরন: কার্টিলেজ জয়েন্ট (symphysis)','অবস্থান: শ্রোণির সামনের মাঝখানে','বিশেষ: প্রসবে শ্রোণি প্রসারণে সহায়ক'],
+'Pubic Symphysis',
+'The cartilaginous joint between the pubic parts of the two hip bones. It allows slight movement and helps widen the pelvis during childbirth.',
+['Type: Cartilaginous joint (symphysis)','Location: Front centre of pelvis','Special: Helps widen pelvis in childbirth']);
+
+/* ---------- LOWER LIMB ---------- */
+add('femur_l','lower_limb',
+'ঊর্বস্থি (Femur - বাম)',
+'দেহের সবচেয়ে দীর্ঘ, ভারী ও শক্তিশালী অস্থি। এর উপরের মাথা hip bone-এর সাথে hip joint এবং নিচের মাথা tibia ও patella-এর সাথে হাঁটুর জয়েন্ট গঠন করে। এটি দেহের পুরো ভার বহন করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: বাম ঊরু','দেহের দীর্ঘতম ও শক্তিশালী অস্থি','জোড়: hip bone, tibia, patella','কার্য: ভার বহন ও চলাচল'],
+'Femur (Left)',
+'The longest, heaviest and strongest bone in the body. Its upper head forms the hip joint with the hip bone and its lower end forms the knee joint with the tibia and patella. It bears the entire weight of the body.',
+['Count: 2 (paired)','Location: Left thigh','Longest and strongest bone','Joints: Hip bone, tibia, patella','Function: Weight bearing and movement']);
+
+add('femur_r','lower_limb',
+'ঊর্বস্থি (Femur - ডান)',
+'ডান ঊরুর দীর্ঘতম অস্থি। এটি hip ও হাঁটুর জয়েন্ট গঠন করে এবং দেহের ভার বহন করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: ডান ঊরু','দেহের দীর্ঘতম ও শক্তিশালী অস্থি','জোড়: hip bone, tibia, patella'],
+'Femur (Right)',
+'The long bone of the right thigh. It forms the hip and knee joints and bears body weight.',
+['Count: 2 (paired)','Location: Right thigh','Longest and strongest bone','Joints: Hip bone, tibia, patella']);
+
+add('patella_l','lower_limb',
+'জানুঅস্থি (Patella - বাম)',
+'হাঁটুর সামনের দিকের ত্রিকোণ, সমতল অস্থি। এটি দেহের সবচেয়ে বড় sesamoid bone, যা quadriceps পেশির tendon-এর ভিতরে গঠিত। এটি হাঁটুর জয়েন্টকে রক্ষা করে এবং পেশির কার্যকারিতা বাড়ায়।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: বাম হাঁটুর সামনে','সবচেয়ে বড় sesamoid bone','কার্য: হাঁটুর সুরক্ষা ও পেশি কার্যকারিতা বৃদ্ধি'],
+'Patella (Left)',
+'The triangular flat bone at the front of the knee. It is the largest sesamoid bone in the body, formed inside the quadriceps tendon. It protects the knee joint and improves muscle efficiency.',
+['Count: 2 (paired)','Location: Front of left knee','Largest sesamoid bone','Function: Knee protection and muscle efficiency']);
+
+add('patella_r','lower_limb',
+'জানুঅস্থি (Patella - ডান)',
+'ডান হাঁটুর সামনের অস্থি। এটি quadriceps tendon-এর ভিতরে গঠিত সবচেয়ে বড় sesamoid bone এবং হাঁটুর জয়েন্ট রক্ষা করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: ডান হাঁটুর সামনে','সবচেয়ে বড় sesamoid bone'],
+'Patella (Right)',
+'The bone at the front of the right knee. It is the largest sesamoid bone, formed inside the quadriceps tendon, and protects the knee joint.',
+['Count: 2 (paired)','Location: Front of right knee','Largest sesamoid bone']);
+
+add('tibia_l','lower_limb',
+'অন্তরাস্থি (Tibia - বাম)',
+'পায়ের নিচের অংশের বড়, শক্তিশালী অস্থি (shin bone)। এটি দেহের ভার বহন করে; উপরে femur-এর সাথে এবং নিচে talus-এর সাথে যুক্ত হয়ে হাঁটু ও গোড়ালি জয়েন্ট গঠন করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: বাম নিচের পা','ডাকনাম: Shin bone','জোড়: femur, fibula, talus','কার্য: ভার বহন'],
+'Tibia (Left)',
+'The large, strong bone of the lower left leg (shin bone). It bears body weight; above it joins the femur and below it joins the talus to form the knee and ankle joints.',
+['Count: 2 (paired)','Location: Left lower leg','Nickname: Shin bone','Joints: Femur, fibula, talus','Function: Weight bearing']);
+
+add('tibia_r','lower_limb',
+'অন্তরাস্থি (Tibia - ডান)',
+'ডান নিচের পায়ের বড় অস্থি। এটি দেহের ভার বহন করে এবং হাঁটু ও গোড়ালি জয়েন্ট গঠনে অংশ নেয়।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: ডান নিচের পা','ডাকনাম: Shin bone','জোড়: femur, fibula, talus'],
+'Tibia (Right)',
+'The large bone of the lower right leg. It bears body weight and takes part in the knee and ankle joints.',
+['Count: 2 (paired)','Location: Right lower leg','Nickname: Shin bone','Joints: Femur, fibula, talus']);
+
+add('fibula_l','lower_limb',
+'জঙ্ঘাস্থি (Fibula - বাম)',
+'পায়ের নিচের সরু, লম্বা অস্থি, যা tibia-এর পাশে বাইরের দিকে থাকে। এটি সরাসরি ভার বহন করে না, কিন্তু পেশি সংযুক্তির স্থান এবং গোড়ালি জয়েন্টের স্থিতিশীলতায় সাহায্য করে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: বাম নিচের পায়ের বাইরের দিক','ডাকনাম: Calf bone','কার্য: পেশি সংযুক্তি ও গোড়ালির স্থিতিশীলতা'],
+'Fibula (Left)',
+'The slender long bone on the outer side of the lower left leg, beside the tibia. It does not bear weight directly but provides muscle attachment and stabilises the ankle joint.',
+['Count: 2 (paired)','Location: Outer side of left lower leg','Nickname: Calf bone','Function: Muscle attachment and ankle stability']);
+
+add('fibula_r','lower_limb',
+'জঙ্ঘাস্থি (Fibula - ডান)',
+'ডান নিচের পায়ের বাইরের সরু অস্থি। এটি পেশি সংযুক্তির স্থান এবং গোড়ালির স্থিতিশীলতায় ভূমিকা রাখে।',
+['সংখ্যা: ২টি (জোড়া)','অবস্থান: ডান নিচের পায়ের বাইরের দিক','ডাকনাম: Calf bone'],
+'Fibula (Right)',
+'The slender outer bone of the lower right leg. It provides muscle attachment and helps stabilise the ankle.',
+['Count: 2 (paired)','Location: Outer side of right lower leg','Nickname: Calf bone']);
+
+/* ---------- TARSALS ---------- */
+const tarsals=[
+ ['calcaneus','পাদগণ্ডাস্থি (Calcaneus)','Calcaneus','গোড়ালির অস্থি; পায়ের সবচেয়ে বড় টার্সাল। এটি Achilles tendon-এর মাধ্যমে পেশির সাথে যুক্ত হয়ে দেহের ভার মাটিতে সঞ্চালন করে এবং পায়ের খিলান গঠনে সাহায্য করে।','The heel bone; the largest tarsal bone. It attaches to the Achilles tendon, transmits body weight to the ground, and helps form the arch of the foot.'],
+ ['talus','গুল্ফাস্থি (Talus)','Talus','গোড়ালি জয়েন্টের কেন্দ্রীয় টার্সাল অস্থি। এটি tibia ও fibula-এর সাথে যুক্ত হয়ে গোড়ালি জয়েন্ট গঠন করে এবং দেহের ভারকে calcaneus ও পায়ের সামনের দিকে সঞ্চালন করে।','The central tarsal bone of the ankle joint. It joins the tibia and fibula to form the ankle joint and passes body weight to the calcaneus and forefoot.'],
+ ['navicular','নৌকাস্থি (Navicular)','Navicular','পায়ের ভিতরের দিকে থাকা নৌকা-আকৃতির টার্সাল অস্থি, যা talus ও cuneiform-এর মাঝখানে অবস্থিত। এটি পায়ের খিলান রক্ষায় গুরুত্বপূর্ণ।','The boat-shaped tarsal bone on the inner side of the foot, between the talus and the cuneiforms. It is important in supporting the arch of the foot.'],
+ ['cuboid','ঘনাস্থি (Cuboid)','Cuboid','পায়ের বাইরের দিকে থাকা ঘনক-আকৃতির টার্সাল অস্থি, যা calcaneus ও ৪র্থ–৫ম metatarsal-এর মাঝখানে অবস্থিত।','The cube-shaped tarsal bone on the outer side of the foot, between the calcaneus and the 4th–5th metatarsals.'],
+ ['medial_cuneiform','মধ্যম কীলাস্থি (Medial Cuneiform)','Medial Cuneiform','তিনটি কীলাস্থির সবচেয়ে বড় ও ভিতরের দিকেরটি। এটি প্রথম metatarsal-এর সাথে যুক্ত হয়ে পায়ের ভিতরের খিলান গঠন করে।','The largest and innermost of the three cuneiform bones. It joins the first metatarsal and forms the inner arch of the foot.'],
+ ['intermediate_cuneiform','মধ্যস্থ কীলাস্থি (Intermediate Cuneiform)','Intermediate Cuneiform','তিনটি কীলাস্থির মাঝেরটি। এটি দ্বিতীয় metatarsal-এর সাথে যুক্ত হয়ে পায়ের মাঝের খিলান গঠনে সাহায্য করে।','The middle of the three cuneiform bones. It joins the second metatarsal and helps form the middle arch of the foot.'],
+ ['lateral_cuneiform','পার্শ্ব কীলাস্থি (Lateral Cuneiform)','Lateral Cuneiform','তিনটি কীলাস্থির সবচেয়ে ছোট ও বাইরের দিকেরটি। এটি তৃতীয় metatarsal-এর সাথে যুক্ত হয়।','The smallest and outermost of the three cuneiform bones. It joins the third metatarsal.']
+];
+for(const [k,bn,en,bd,ed] of tarsals){
+  for(const s of ['l','r']){
+    const S=s==='l'?'বাম':'ডান',SE=s==='l'?'Left':'Right';
+    add(`${k}_${s}`,'foot',`${bn} - ${S}`,`${bd} (${S} পায়ের টার্সাল অস্থি)`,['টার্সাল অস্থি','মোট ৭টি টার্সালের একটি'],`${en} (${SE})`,`${ed} (Tarsal bone of the ${SE.toLowerCase()} foot)`,['Tarsal bone','One of the 7 tarsals']);
+  }
+}
+
+/* ---------- METACARPALS / METATARSALS ---------- */
+for(const s of ['l','r']){
+  const S=s==='l'?'বাম':'ডান',SE=s==='l'?'Left':'Right';
+  for(let i=1;i<=5;i++){
+    add(`metacarpal_${i}_${s}`,'hand',
+    `${i}নং করতলাস্থি (Metacarpal ${i} - ${S})`,
+    `হাতের তালুর ${i}নং মেটাকার্পাল অস্থি। এটি carpal-এর সাথে এবং ${i}নং আঙুলের proximal phalanx-এর সাথে যুক্ত হয়ে তালু ও আঙুলের গোড়ার কাঠামো গঠন করে।`,
+    ['মোট ৫টি মেটাকার্পাল','অবস্থান: হাতের তালু','কার্য: তালু ও আঙুলের গোড়া গঠন'],
+    `Metacarpal ${i} (${SE})`,
+    `The ${i}th metacarpal bone of the palm. It joins a carpal bone and the proximal phalanx of finger ${i}, forming the framework of the palm and the base of the finger.`,
+    ['Total: 5 metacarpals','Location: Palm','Function: Palm and finger-base framework']);
+    add(`metatarsal_${i}_${s}`,'foot',
+    `${i}নং পাদাস্থি (Metatarsal ${i} - ${S})`,
+    `পায়ের পাতার ${i}নং মেটাটার্সাল অস্থি। এটি tarsal-এর সাথে এবং ${i}নং পায়ের আঙুলের proximal phalanx-এর সাথে যুক্ত হয়ে পায়ের সামনের অংশের কাঠামো ও খিলান গঠন করে।`,
+    ['মোট ৫টি মেটাটার্সাল','অবস্থান: পায়ের পাতা','কার্য: পায়ের সামনের কাঠামো ও খিলান'],
+    `Metatarsal ${i} (${SE})`,
+    `The ${i}th metatarsal bone of the sole. It joins a tarsal bone and the proximal phalanx of toe ${i}, forming the forefoot framework and arch.`,
+    ['Total: 5 metatarsals','Location: Sole of foot','Function: Forefoot framework and arch']);
+  }
+}
+
+/* ---------- PHALANGES ---------- */
+for(const s of ['l','r']){
+  const S=s==='l'?'বাম':'ডান',SE=s==='l'?'Left':'Right';
+  for(let i=1;i<=5;i++){
+    add(`hand_phalanx_proximal_${i}_${s}`,'hand',
+    `হাতের প্রক্সিমাল ফ্যালাঞ্জ ${i} (${S})`,
+    `হাতের ${i}নং আঙুলের গোড়ার অস্থি। এটি metacarpal-এর সাথে যুক্ত হয়ে আঙুলের গোড়ার জয়েন্ট গঠন করে এবং আঙুল ভাঁজ করতে সাহায্য করে।`,
+    ['মোট ১৪টি ফ্যালাঞ্জ','অবস্থান: আঙুলের গোড়া','কার্য: আঙুল ভাঁজ'],
+    `Hand Phalanx Proximal ${i} (${SE})`,
+    `The proximal bone of finger ${i}. It joins the metacarpal to form the base joint of the finger and helps bend the finger.`,
+    ['Total: 14 phalanges','Location: Base of finger','Function: Finger bending']);
+    add(`hand_phalanx_middle_${i}_${s}`,'hand',
+    `হাতের মিডল ফ্যালাঞ্জ ${i} (${S})`,
+    `হাতের ${i}নং আঙুলের মধ্যস্থ অস্থি। এটি proximal ও distal phalanx-এর মাঝখানে থাকে এবং আঙুলের মাঝের জয়েন্ট গঠন করে। বুড়ো আঙুলে (১ম আঙুল) এই অস্থি থাকে না।`,
+    ['মোট ১৪টি ফ্যালাঞ্জ','অবস্থান: আঙুলের মধ্যভাগ','বিশেষ: বুড়ো আঙুলে অনুপস্থিত'],
+    `Hand Phalanx Middle ${i} (${SE})`,
+    `The middle bone of finger ${i}, lying between the proximal and distal phalanges and forming the middle joint. It is absent in the thumb (1st finger).`,
+    ['Total: 14 phalanges','Location: Middle of finger','Special: Absent in the thumb']);
+    add(`hand_phalanx_distal_${i}_${s}`,'hand',
+    `হাতের ডিস্টাল ফ্যালাঞ্জ ${i} (${S})`,
+    `হাতের ${i}নং আঙুলের একেবারে শেষের অস্থি। এর অগ্রভাগে নখের নিচের অংশ থাকে এবং এটি স্পর্শ অনুভব করতে সাহায্য করে।`,
+    ['মোট ১৪টি ফ্যালাঞ্জ','অবস্থান: আঙুলের অগ্রভাগ','কার্য: স্পর্শ অনুভূতি ও নখ ধারণ'],
+    `Hand Phalanx Distal ${i} (${SE})`,
+    `The terminal bone of finger ${i}. It supports the nail and helps in touch sensation.`,
+    ['Total: 14 phalanges','Location: Tip of finger','Function: Touch sensation and nail support']);
+    add(`foot_phalanx_proximal_${i}_${s}`,'foot',
+    `পায়ের প্রক্সিমাল ফ্যালাঞ্জ ${i} (${S})`,
+    `পায়ের ${i}নং আঙুলের গোড়ার অস্থি। এটি metatarsal-এর সাথে যুক্ত হয়ে আঙুলের গোড়ার জয়েন্ট গঠন করে এবং চলার সময় ভার বহন করে।`,
+    ['মোট ১৪টি ফ্যালাঞ্জ','অবস্থান: পায়ের আঙুলের গোড়া','কার্য: ভার বহন ও আঙুল ভাঁজ'],
+    `Foot Phalanx Proximal ${i} (${SE})`,
+    `The proximal bone of toe ${i}. It joins the metatarsal to form the base joint of the toe and bears weight during walking.`,
+    ['Total: 14 phalanges','Location: Base of toe','Function: Weight bearing and toe bending']);
+    add(`foot_phalanx_middle_${i}_${s}`,'foot',
+    `পায়ের মিডল ফ্যালাঞ্জ ${i} (${S})`,
+    `পায়ের ${i}নং আঙুলের মধ্যস্থ অস্থি। এটি proximal ও distal phalanx-এর মাঝখানে থাকে। বুড়ো পায়ের আঙুলে (hallux) এটি থাকে না।`,
+    ['মোট ১৪টি ফ্যালাঞ্জ','অবস্থান: পায়ের আঙুলের মধ্যভাগ','বিশেষ: বুড়ো পায়ের আঙুলে অনুপস্থিত'],
+    `Foot Phalanx Middle ${i} (${SE})`,
+    `The middle bone of toe ${i}, between the proximal and distal phalanges. It is absent in the big toe (hallux).`,
+    ['Total: 14 phalanges','Location: Middle of toe','Special: Absent in the big toe']);
+    add(`foot_phalanx_distal_${i}_${s}`,'foot',
+    `পায়ের ডিস্টাল ফ্যালাঞ্জ ${i} (${S})`,
+    `পায়ের ${i}নং আঙুলের শেষের অস্থি। এটি পায়ের আঙুলের অগ্রভাগ গঠন করে এবং চলার সময় ভারসাম্য ও ঠেলা দিতে সাহায্য করে।`,
+    ['মোট ১৪টি ফ্যালাঞ্জ','অবস্থান: পায়ের আঙুলের অগ্রভাগ','কার্য: ভারসাম্য ও ঠেলা'],
+    `Foot Phalanx Distal ${i} (${SE})`,
+    `The terminal bone of toe ${i}. It forms the toe tip and helps balance and push-off during walking.`,
+    ['Total: 14 phalanges','Location: Tip of toe','Function: Balance and push-off']);
+  }
+}
+
+/* ---------- DISCS ---------- */
+const discNames={
+ 'C2_C3':'C2–C3','C3_C4':'C3–C4','C4_C5':'C4–C5','C5_C6':'C5–C6','C6_C7':'C6–C7','C7_T1':'C7–T1',
+ 'T1_T2':'T1–T2','T2_T3':'T2–T3','T3_T4':'T3–T4','T4_T5':'T4–T5','T5_T6':'T5–T6','T6_T7':'T6–T7',
+ 'T7_T8':'T7–T8','T8_T9':'T8–T9','T9_T10':'T9–T10','T10_T11':'T10–T11','T11_T12':'T11–T12','T12_L1':'T12–L1',
+ 'L1_L2':'L1–L2','L2_L3':'L2–L3','L3_L4':'L3–L4','L4_L5':'L4–L5','L5_S1':'L5–S1'
+};
+for(const seg in discNames){
+  const pretty=discNames[seg],low=seg.toLowerCase();
+  let regionBn,regionEn;
+  if(seg.startsWith('C')){regionBn='সার্ভিক্যাল';regionEn='cervical';}
+  else if(seg.startsWith('T')){regionBn='থোরাসিক';regionEn='thoracic';}
+  else{regionBn='লাম্বার/লুম্বোস্যাক্রাল';regionEn='lumbar/lumbosacral';}
+  add(`disc_${low}`,'cartilage',
+  `ইন্টারভার্টেব্রাল ডিস্ক ${pretty}`,
+  `${pretty} কশেরুকার মাঝখানে থাকা তরুণাস্থিময় ডিস্ক। এর বাইরের অংশ (annulus fibrosus) শক্ত এবং ভিতরের অংশ (nucleus pulposus) নরম জেলির মতো; এটি ${regionBn} অঞ্চলের ধাক্কা শোষণ করে এবং মেরুদণ্ডকে নমনীয় রাখে।`,
+  ['ধরন: তরুণাস্থিময় ডিস্ক (fibrocartilage)','অবস্থান: '+pretty+' কশেরুকার মাঝে','অঞ্চল: '+regionBn,'কার্য: শক অ্যাবজর্বর ও নমনীয়তা'],
+  `Intervertebral Disc ${pretty}`,
+  `The cartilaginous disc between vertebrae ${pretty}. Its outer ring (annulus fibrosus) is tough and its inner core (nucleus pulposus) is gel-like; it absorbs shock in the ${regionEn} region and keeps the spine flexible.`,
+  ['Type: Fibrocartilaginous disc','Location: Between vertebrae '+pretty,'Region: '+regionEn,'Function: Shock absorption and flexibility']);
+}
+
+/* ---------- COSTAL CARTILAGE ---------- */
+for(const s of ['l','r']){
+  const S=s==='l'?'বাম':'ডান',SE=s==='l'?'Left':'Right';
+  for(let i=1;i<=10;i++){
+    const pad=String(i).padStart(2,'0');
+    const howBn = i<=7?'সরাসরি স্টার্নামের সাথে যুক্ত':'পরোক্ষভাবে স্টার্নামের সাথে যুক্ত';
+    const howEn = i<=7?'attaches directly to the sternum':'attaches indirectly to the sternum';
+    add(`costal_cartilage_${pad}_${s}`,'cartilage',
+    `${i}নং কস্টাল কার্টিলেজ (${S})`,
+    `${i}নং পাঁজরের সামনের প্রান্তের তরুণাস্থি। এটি ${howBn} এবং বুকের আয়তন পরিবর্তনে সাহায্য করে, যা শ্বাস-প্রশ্বাসে গুরুত্বপূর্ণ।`,
+    ['ধরন: হায়ালিন কার্টিলেজ','অবস্থান: '+i+'নং পাঁজরের সামনে','কার্য: পাঁজর-স্টার্নাম সংযোগ ও শ্বাস-প্রশ্বাসে সহায়তা'],
+    `Costal Cartilage ${i} (${SE})`,
+    `The cartilage at the front end of rib ${i}. It ${howEn} and helps change chest volume, which is important in breathing.`,
+    ['Type: Hyaline cartilage','Location: Front of rib '+i,'Function: Rib–sternum connection and breathing']);
+  }
+}
+
+/* ---------- MENISCUS ---------- */
+for(const s of ['l','r']){
+  const S=s==='l'?'বাম':'ডান',SE=s==='l'?'Left':'Right';
+  add(`meniscus_lateral_${s}`,'cartilage',
+  `ল্যাটারাল মেনিস্কাস (${S})`,
+  `হাঁটুর জয়েন্টের বাইরের দিকের অর্ধচন্দ্রাকার তরুণাস্থি। এটি femur ও tibia-এর মাঝখানে থেকে ধাক্কা শোষণ করে, জয়েন্টের স্থিতিশীলতা বাড়ায় এবং লুব্রিকেশন নিশ্চিত করে।`,
+  ['ধরন: তরুণাস্থি','অবস্থান: হাঁটুর বাইরের দিক','কার্য: শক অ্যাবজর্বর ও স্থিতিশীলতা'],
+  `Lateral Meniscus (${SE})`,
+  `The crescent-shaped cartilage on the outer side of the knee joint. It absorbs shock between the femur and tibia, increases joint stability and provides lubrication.`,
+  ['Type: Cartilage','Location: Outer side of knee','Function: Shock absorption and stability']);
+  add(`meniscus_medial_${s}`,'cartilage',
+  `মিডিয়াল মেনিস্কাস (${S})`,
+  `হাঁটুর জয়েন্টের ভিতরের দিকের অর্ধচন্দ্রাকার তরুণাস্থি। এটি ধাক্কা শোষণ করে, জয়েন্ট স্থিতিশীল রাখে এবং চলাচলে ঘর্ষণ কমায়।`,
+  ['ধরন: তরুণাস্থি','অবস্থান: হাঁটুর ভিতরের দিক','কার্য: শক অ্যাবজর্বর ও স্থিতিশীলতা'],
+  `Medial Meniscus (${SE})`,
+  `The crescent-shaped cartilage on the inner side of the knee joint. It absorbs shock, keeps the joint stable and reduces friction during movement.`,
+  ['Type: Cartilage','Location: Inner side of knee','Function: Shock absorption and stability']);
+}
+
+/* ---------- TEETH ---------- */
+for(const s of ['l','r']){
+  const S=s==='l'?'বাম':'ডান',SE=s==='l'?'Left':'Right';
+  for(let i=1;i<=8;i++){
+    const typeBn = i<=2?'কর্তক/ছেদক দাঁত':(i===3?'কanine/রাক্ষুস দাঁত':(i<=5?'অগ্রপেষণ দাঁত':'পেষণ দাঁত'));
+    const typeEn = i<=2?'incisor':(i===3?'canine':(i<=5?'premolar':'molar'));
+    add(`tooth_lower_${i}_${s}`,'teeth',
+    `নিচের দাঁত ${i} (${S})`,
+    `নিচের চোয়ালের ${i}নং দাঁত (${typeBn})। এটি খাদ্য কাটা, ছেঁড়া বা চিবানোর কাজ করে; দাঁতের গোড়া mandible-এ থাকে।`,
+    ['মোট ৩২টি দাঁত','শ্রেণি: '+typeBn,'অবস্থান: নিচের চোয়াল','কার্য: খাদ্য কাটা/চিবানো'],
+    `Lower Tooth ${i} (${SE})`,
+    `Tooth number ${i} of the lower jaw (${typeEn}). It cuts, tears or grinds food; its root sits in the mandible.`,
+    ['Total: 32 teeth','Class: '+typeEn,'Location: Lower jaw','Function: Cutting/grinding food']);
+    add(`tooth_upper_${i}_${s}`,'teeth',
+    `উপরের দাঁত ${i} (${S})`,
+    `উপরের চোয়ালের ${i}নং দাঁত (${typeBn})। এটি খাদ্য কাটা, ছেঁড়া বা চিবানোর কাজ করে; দাঁতের গোড়া maxilla-এ থাকে।`,
+    ['মোট ৩২টি দাঁত','শ্রেণি: '+typeBn,'অবস্থান: উপরের চোয়াল','কার্য: খাদ্য কাটা/চিবানো'],
+    `Upper Tooth ${i} (${SE})`,
+    `Tooth number ${i} of the upper jaw (${typeEn}). It cuts, tears or grinds food; its root sits in the maxilla.`,
+    ['Total: 32 teeth','Class: '+typeEn,'Location: Upper jaw','Function: Cutting/grinding food']);
+  }
+}
+
+/* ===== 3. GROUP FALLBACK (detailed) ===== */
+const GROUP={
+  skull:{bn:{name:'করোটি (Skull)',desc:'করোটি মাথার অস্থিসমূহের সমষ্টি, যা মস্তিষ্ক, চোখ, কান ও নাকের গুরুত্বপূর্ণ অংশ রক্ষা করে। এটি ক্রেনিয়াম (৮টি অস্থি) ও মুখমণ্ডলের অস্থি (১৪টি অস্থি) নিয়ে গঠিত, সাথে ৬টি কানের অস্থি ও ১টি হায়য়েড অস্থি যোগ করলে মোট ২৯টি অস্থি হয়। করোটির অস্থিগুলো suture নামক অচল সন্ধি দিয়ে যুক্ত থাকে; শুধু mandible চলনশীল।',facts:['মোট অস্থি: ২৯টি (৮ ক্রেনিয়াম + ১৪ মুখমণ্ডল + ৬ কানের অস্থি + ১ হায়য়েড)','ক্রেনিয়াম: ৮টি','মুখমণ্ডল: ১৪টি','কানের অস্থি: ৬টি (৩ জোড়া)','হায়য়েড: ১টি','একমাত্র চলনশীল অস্থি: mandible']},en:{name:'Skull',desc:'The skull is the collection of bones of the head that protect the brain, eyes, ears and nose. It consists of the cranium (8 bones) and the facial bones (14 bones); adding the 6 ear ossicles and 1 hyoid bone gives 29 bones in total. The skull bones are joined by immovable sutures; only the mandible is movable.',facts:['Total: 29 bones (8 cranium + 14 facial + 6 ear ossicles + 1 hyoid)','Cranium: 8','Facial: 14','Ear ossicles: 6 (3 pairs)','Hyoid: 1','Only movable bone: mandible']}},
+  vertebral:{bn:{name:'মেরুদণ্ড (Vertebral Column)',desc:'মেরুদণ্ড দেহের কেন্দ্রীয় অক্ষ, যা করোটি থেকে শ্রোণি পর্যন্ত বিস্তৃত। এটি ৩৩টি কশেরুকা নিয়ে গঠিত: ৭টি সার্ভিক্যাল, ১২টি থোরাসিক, ৫টি লাম্বার, ৫টি স্যাক্রাল (সংযুক্ত) ও ৪টি কক্সিজিয়াল (সংযুক্ত)। কশেরুকার মাঝে ইন্টারভার্টেব্রাল ডিস্ক থাকে যা ধাক্কা শোষণ করে; মেরুদণ্ডের ভিতরের canal দিয়ে স্নায়ুরজ্জু যায়।',facts:['মোট কশেরুকা: ৩৩টি','সার্ভিক্যাল: ৭টি (C1–C7)','থোরাসিক: ১২টি (T1–T12)','লাম্বার: ৫টি (L1–L5)','স্যাক্রাল: ৫টি (সংযুক্ত)','কক্সিজিয়াল: ৪টি (সংযুক্ত)','কার্য: ভার বহন, নড়াচড়া ও স্নায়ুরজ্জু সুরক্ষা']},en:{name:'Vertebral Column',desc:'The vertebral column is the central axis of the body, extending from the skull to the pelvis. It consists of 33 vertebrae: 7 cervical, 12 thoracic, 5 lumbar, 5 sacral (fused) and 4 coccygeal (fused). Intervertebral discs between the vertebrae absorb shock, and the spinal cord runs through the canal inside the column.',facts:['Total vertebrae: 33','Cervical: 7 (C1–C7)','Thoracic: 12 (T1–T12)','Lumbar: 5 (L1–L5)','Sacral: 5 (fused)','Coccygeal: 4 (fused)','Function: Weight bearing, movement and spinal cord protection']}},
+  thoracic:{bn:{name:'বক্ষপিঞ্জর (Thoracic Cage)',desc:'বক্ষপিঞ্জর বুকের অস্থি-কাঠামো, যা হৃদয়, ফুসফুস ও বুকের অন্যান্য অঙ্গ রক্ষা করে। এতে ১২ জোড়া পাঁজর (২৪টি), স্টার্নাম (৩ অংশ: manubrium, body, xiphoid) এবং কস্টাল কার্টিলেজ থাকে। পাঁজরগুলো পেছনে মেরুদণ্ডের সাথে যুক্ত এবং সামনে কার্টিলেজের মাধ্যমে স্টার্নামের সাথে যুক্ত (১১–১২শ ভাসমান পাঁজর ছাড়া)।',facts:['পাঁজর: ১২ জোড়া (২৪টি)','প্রকৃত পাঁজর: ১–৭ জোড়া','মিথ্যা পাঁজর: ৮–১০ জোড়া','ভাসমান পাঁজর: ১১–১২ জোড়া','স্টার্নাম: ৩ অংশ','কার্য: বুকের অঙ্গ সুরক্ষা ও শ্বাস-প্রশ্বাসে সহায়তা']},en:{name:'Thoracic Cage',desc:'The thoracic cage is the bony framework of the chest that protects the heart, lungs and other chest organs. It contains 12 pairs of ribs (24), the sternum (3 parts: manubrium, body, xiphoid) and costal cartilages. The ribs join the spine at the back and the sternum in front through cartilage (except the floating ribs 11–12).',facts:['Ribs: 12 pairs (24)','True ribs: 1–7 pairs','False ribs: 8–10 pairs','Floating ribs: 11–12 pairs','Sternum: 3 parts','Function: Protect chest organs and aid breathing']}},
+  upper_limb:{bn:{name:'ঊর্ধ্ব অঙ্গ (Upper Limb)',desc:'ঊর্ধ্ব অঙ্গে কাঁধের গার্ডল (clavicle ও scapula), বাহু (humerus), প্রকোষ্ঠ (radius ও ulna) এবং হাতের অস্থিসমূহ (কার্পাল, মেটাকার্পাল, ফ্যালাঞ্জ) থাকে। কাঁধের গার্ডল ঊর্ধ্ব অঙ্গকে বুকের সাথে সংযুক্ত করে এবং কাঁধের জয়েন্টকে বিস্তৃত নড়াচড়ার সুযোগ দেয়।',facts:['কাঁধের গার্ডল: Clavicle + Scapula','বাহু: Humerus','প্রকোষ্ঠ: Radius + Ulna','হাত: ৮ কার্পাল + ৫ মেটাকার্পাল + ১৪ ফ্যালাঞ্জ','কার্য: ধরা, তোলা ও সূক্ষ্ম কাজ']},en:{name:'Upper Limb',desc:'The upper limb includes the shoulder girdle (clavicle and scapula), the arm (humerus), the forearm (radius and ulna) and the hand bones (carpals, metacarpals, phalanges). The shoulder girdle connects the upper limb to the chest and gives the shoulder joint a wide range of movement.',facts:['Shoulder girdle: Clavicle + Scapula','Arm: Humerus','Forearm: Radius + Ulna','Hand: 8 carpals + 5 metacarpals + 14 phalanges','Function: Grasping, lifting and fine work']}},
+  hand:{bn:{name:'হাত (Hand)',desc:'হাতে মোট ২৭টি অস্থি থাকে: ৮টি কার্পাল (কব্জি), ৫টি মেটাকার্পাল (তালু) এবং ১৪টি ফ্যালাঞ্জ (আঙুল)। কার্পালগুলো কব্জির জয়েন্ট গঠন করে এবং হাতের সূক্ষ্ম নড়াচড়া সম্ভব করে; মেটাকার্পাল ও ফ্যালাঞ্জ মিলে আঙুলের কাঠামো তৈরি করে।',facts:['মোট অস্থি: ২৭টি','কার্পাল: ৮টি','মেটাকার্পাল: ৫টি','ফ্যালাঞ্জ: ১৪টি','কার্য: ধরা, লেখা ও স্পর্শ']},en:{name:'Hand',desc:'The hand has 27 bones: 8 carpals (wrist), 5 metacarpals (palm) and 14 phalanges (fingers). The carpals form the wrist joint and allow fine movement; the metacarpals and phalanges form the finger framework.',facts:['Total bones: 27','Carpals: 8','Metacarpals: 5','Phalanges: 14','Function: Grasping, writing and touch']}},
+  pelvic:{bn:{name:'শ্রোণি (Pelvic Girdle)',desc:'শ্রোণি গার্ডল দুই হিপ বোন (Hip_Bone_L ও Hip_Bone_R) নিয়ে গঠিত, যেগুলো সামনে pubic symphysis দিয়ে এবং পেছনে sacrum-এর সাথে sacroiliac joint দিয়ে যুক্ত। এটি মেরুদণ্ডের ভার নিম্ন অঙ্গে সঞ্চালন করে, শ্রোণি গহ্বরের অঙ্গগুলোকে রক্ষা করে এবং মহিলাদের প্রসবে সাহায্য করে।',facts:['হিপ বোন: ২টি','প্রতিটি হিপ বোন: Ilium + Ischium + Pubis','সামনের জোড়: pubic symphysis','পেছনের জোড়: sacroiliac joint','কার্য: ভার বহন ও শ্রোণি অঙ্গ সুরক্ষা']},en:{name:'Pelvic Girdle',desc:'The pelvic girdle consists of two hip bones (Hip_Bone_L and Hip_Bone_R), joined in front by the pubic symphysis and behind to the sacrum at the sacroiliac joints. It transfers the weight of the spine to the lower limbs, protects the pelvic organs and helps in childbirth.',facts:['Hip bones: 2','Each hip bone: Ilium + Ischium + Pubis','Front joint: pubic symphysis','Back joint: sacroiliac joint','Function: Weight bearing and pelvic organ protection']}},
+  lower_limb:{bn:{name:'নিম্ন অঙ্গ (Lower Limb)',desc:'নিম্ন অঙ্গে ঊরু (femur), হাঁটু (patella), নিচের পা (tibia ও fibula) এবং পায়ের অস্থিসমূহ (টার্সাল, মেটাটার্সাল, ফ্যালাঞ্জ) থাকে। নিম্ন অঙ্গ দেহের পুরো ভার বহন করে এবং হাঁটা, দৌড়ানো ও ভারসাম্য রক্ষায় সাহায্য করে।',facts:['ঊরু: Femur (দেহের দীর্ঘতম অস্থি)','হাঁটু: Patella','নিচের পা: Tibia + Fibula','পা: ৭ টার্সাল + ৫ মেটাটার্সাল + ১৪ ফ্যালাঞ্জ','কার্য: ভার বহন, হাঁটা ও ভারসাম্য']},en:{name:'Lower Limb',desc:'The lower limb includes the thigh (femur), knee (patella), lower leg (tibia and fibula) and foot bones (tarsals, metatarsals, phalanges). The lower limb bears the full weight of the body and helps in walking, running and balance.',facts:['Thigh: Femur (longest bone in the body)','Knee: Patella','Lower leg: Tibia + Fibula','Foot: 7 tarsals + 5 metatarsals + 14 phalanges','Function: Weight bearing, walking and balance']}},
+  foot:{bn:{name:'পা (Foot)',desc:'পায়ে মোট ২৬টি অস্থি থাকে: ৭টি টার্সাল (গোড়ালি ও মধ্যপাদ), ৫টি মেটাটার্সাল (পায়ের পাতা) এবং ১৪টি ফ্যালাঞ্জ (পায়ের আঙুল)। এই অস্থিগুলো মিলে পায়ের খিলান (arch) গঠন করে, যা হাঁটার সময় ধাক্কা শোষণ করে এবং দেহের ভারসাম্য রক্ষা করে।',facts:['মোট অস্থি: ২৬টি','টার্সাল: ৭টি','মেটাটার্সাল: ৫টি','ফ্যালাঞ্জ: ১৪টি','কার্য: ভার বহন, খিলান ও ভারসাম্য']},en:{name:'Foot',desc:'The foot has 26 bones: 7 tarsals (heel and midfoot), 5 metatarsals (sole) and 14 phalanges (toes). Together they form the arch of the foot, which absorbs shock during walking and maintains body balance.',facts:['Total bones: 26','Tarsals: 7','Metatarsals: 5','Phalanges: 14','Function: Weight bearing, arch and balance']}},
+  cartilage:{bn:{name:'কার্টিলেজ ও ডিস্ক',desc:'কার্টিলেজ হলো নরম, নমনীয় যোজক টিস্যু যা অস্থিসন্ধির প্রান্তে থাকে এবং ঘর্ষণ কমায় ও ধাক্কা শোষণ করে। এতে ইন্টারভার্টেব্রাল ডিস্ক (মেরুদণ্ডের কশেরুকার মাঝে), কস্টাল কার্টিলেজ (পাঁজর-স্টার্নাম সংযোগে) এবং মেনিস্কাস (হাঁটুর জয়েন্টে) অন্তর্ভুক্ত।',facts:['ইন্টারভার্টেব্রাল ডিস্ক: ২৩টি (C2–S1)','কস্টাল কার্টিলেজ: ১০ জোড়া','মেনিস্কাস: ২টি (প্রতি হাঁটুতে lateral ও medial)','কার্য: ঘর্ষণ হ্রাস ও শক অ্যাবজর্বর']},en:{name:'Cartilage & Discs',desc:'Cartilage is soft, flexible connective tissue found at joint surfaces that reduces friction and absorbs shock. It includes the intervertebral discs (between vertebrae), costal cartilages (at rib–sternum joints) and menisci (in the knee joints).',facts:['Intervertebral discs: 23 (C2–S1)','Costal cartilages: 10 pairs','Menisci: 2 per knee (lateral and medial)','Function: Reduce friction and absorb shock']}},
+  teeth:{bn:{name:'দাঁত (Teeth)',desc:'প্রাপ্তবয়স্ক মানুষের ৩২টি স্থায়ী দাঁত থাকে: প্রতিটি চোয়ালে ১৬টি করে (৪টি incisor, ২টি canine, ৪টি premolar ও ৬টি molar)। দাঁত খাদ্য কাটা, ছেঁড়া ও চিবানোর কাজ করে এবং কথা বলতে ও মুখের আকৃতি ধরে রাখতে সাহায্য করে।',facts:['মোট দাঁত: ৩২টি','প্রতিটি চোয়ালে: ১৬টি','প্রকার: Incisor (৪), Canine (২), Premolar (৪), Molar (৬)','কার্য: খাদ্য চিবানো ও কথা বলা']},en:{name:'Teeth',desc:'An adult has 32 permanent teeth: 16 in each jaw (4 incisors, 2 canines, 4 premolars and 6 molars). Teeth cut, tear and grind food and help in speech and maintaining facial shape.',facts:['Total teeth: 32','Per jaw: 16','Types: Incisor (4), Canine (2), Premolar (4), Molar (6)','Function: Chewing food and speech']}}
 };
 
-/* ================= THREE VARIABLES ================= */
-let scene,camera,renderer,controls,skeletonModel;
-let autoRotate=true,wireframeMode=false,exploded=false,explodeAmount=0;
-let originalMaterials=new Map(),originalPositions=new Map();
-let hoveredPart=null;
-let isDarkMode=false;
+/* ===== 4. THREE.JS ===== */
+let scene,camera,renderer,controls,model;
+let autoRotate=false,userRotated=false;
+let wireMode=false,exploded=false,explodeAmt=0;
+let origMat=new Map(),origPos=new Map();
+let hoverMesh=null,selectedMesh=null,lastClick=0;
 
-/* Part definitions: position approximate, used for labels */
-const partDefinitions = {
-  skull:{name:'করোটি',desc:skeletonData.parts.skull.desc,position:new THREE.Vector3(0,0.42,0)},
-  vertebral:{name:'মেরুদণ্ড',desc:skeletonData.parts.vertebral.desc,position:new THREE.Vector3(0,0.05,0)},
-  thoracic:{name:'বক্ষপিঞ্জর',desc:skeletonData.parts.thoracic.desc,position:new THREE.Vector3(0,0.2,0)},
-  upper_limb:{name:'ঊর্ধ্ব অঙ্গ',desc:skeletonData.parts.upper_limb.desc,position:new THREE.Vector3(0.25,0.25,0)},
-  hand:{name:'হাত',desc:skeletonData.parts.hand.desc,position:new THREE.Vector3(0.35,0.05,0)},
-  pelvic:{name:'শ্রোণি',desc:skeletonData.parts.pelvic.desc,position:new THREE.Vector3(0,-0.1,0)},
-  lower_limb:{name:'নিম্ন অঙ্গ',desc:skeletonData.parts.lower_limb.desc,position:new THREE.Vector3(0.12,-0.25,0)},
-  foot:{name:'পা',desc:skeletonData.parts.foot.desc,position:new THREE.Vector3(0.12,-0.5,0)},
-  cartilage:{name:'কার্টিলেজ ও ডিস্ক',desc:skeletonData.parts.cartilage.desc,position:new THREE.Vector3(0,-0.02,0.1)},
-  teeth:{name:'দাঁত',desc:skeletonData.parts.teeth.desc,position:new THREE.Vector3(0,0.34,0.1)}
-};
-
-/* ================= INIT ================= */
-function init(){
+function init3D(){
+  const canvas=document.getElementById('canvas');
   scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x1A1A2E);
+  scene.background=null;
 
-  const canvas=document.getElementById('model-canvas');
   camera=new THREE.PerspectiveCamera(45,canvas.clientWidth/canvas.clientHeight,0.1,1000);
   camera.position.set(0,1.2,3.2);
 
@@ -279,377 +947,363 @@ function init(){
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
-  const ambient=new THREE.AmbientLight(0xffffff,0.7);
-  scene.add(ambient);
-  const d1=new THREE.DirectionalLight(0xffffff,0.9);
-  d1.position.set(5,10,7);d1.castShadow=true;scene.add(d1);
-  const d2=new THREE.DirectionalLight(0x88ccff,0.5);
-  d2.position.set(-6,-4,-5);scene.add(d2);
-  const rim=new THREE.PointLight(0x00CED1,0.8,20);
-  rim.position.set(0,2,-3);scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffffff,0.55));
+  const key=new THREE.DirectionalLight(0xfff5e6,1.15);
+  key.position.set(6,10,8);key.castShadow=true;
+  key.shadow.mapSize.width=1024;key.shadow.mapSize.height=1024;
+  scene.add(key);
+  const fill=new THREE.DirectionalLight(0x9DB4FF,0.7);
+  fill.position.set(-7,-3,-6);scene.add(fill);
+  const rim=new THREE.PointLight(0xFBBF24,1.0,30);
+  rim.position.set(0,3,-5);scene.add(rim);
+  const rim2=new THREE.PointLight(0x14B8A6,0.9,28);
+  rim2.position.set(-3,1,4);scene.add(rim2);
+
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({opacity:0.25}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=-0.02;ground.receiveShadow=true;
+  scene.add(ground);
 
   controls=new THREE.OrbitControls(camera,renderer.domElement);
-  controls.enableDamping=true;
-  controls.dampingFactor=0.05;
-  controls.autoRotate=autoRotate;
-  controls.autoRotateSpeed=1.2;
-  controls.minDistance=0.4;
-  controls.maxDistance=15;
+  controls.enableDamping=true;controls.dampingFactor=0.07;
+  controls.autoRotate=autoRotate;controls.autoRotateSpeed=1.2;
+  controls.minDistance=0.35;controls.maxDistance=15;
   controls.target.set(0,0.1,0);
+  controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
 
-  loadModel();
-  createPartLabels();
-  window.addEventListener('resize',onWindowResize);
+  const enableRotateOnce=()=>{
+    if(!userRotated){
+      userRotated=true;autoRotate=true;controls.autoRotate=true;
+      document.getElementById('btnRotate').classList.add('active');
+    }
+  };
+  controls.addEventListener('start',enableRotateOnce);
+
+  loadGLB();
+  new ResizeObserver(onResize).observe(canvas);
   animate();
 }
 
-/* ================= LOAD GLB ================= */
-function loadModel(){
+function loadGLB(){
   const loader=new THREE.GLTFLoader();
-  const progressEl=document.getElementById('load-progress');
-  const progressBar=document.getElementById('load-progress-bar');
-  const statusEl=document.getElementById('model-status');
+  const statusPill=document.getElementById('statusPill');
+  const loadText=document.getElementById('loadText');
+  const loadBar=document.getElementById('loadBar');
+  const loading=document.getElementById('loading');
 
-  loader.load(
-    'Human_Skeleton_Anatomical.glb',
-    function(gltf){
-      skeletonModel=gltf.scene;
+  loader.load('Human_Skeleton_Anatomical.glb', gltf=>{
+    model=gltf.scene;
+    model.traverse(child=>{
+      if(child.isMesh){
+        child.castShadow=true;child.receiveShadow=true;
+        origMat.set(child,child.material);
+        origPos.set(child,child.position.clone());
 
-      skeletonModel.traverse(child=>{
-        if(child.isMesh){
-          child.castShadow=true;
-          child.receiveShadow=true;
-          originalMaterials.set(child,child.material);
-          originalPositions.set(child,child.position.clone());
+        const m=child.material;
+        if(m&&m.color){
+          const c=m.color;
+          if(c.r>0.88&&c.g>0.88&&c.b>0.88)c.setRGB(0.96,0.93,0.86);
+          if('roughness' in m)m.roughness=Math.min(m.roughness??0.7,0.75);
+          if('metalness' in m)m.metalness=Math.min(m.metalness??0.0,0.1);
+          m.needsUpdate=true;
+        }
 
-          // Determine part from node/material names (Blender hierarchy names)
-          if(!child.userData.part){
-            const n=(child.name+' '+(child.material?.name||'')).toLowerCase();
-            let part='default';
-            if(/skull|ethmoid|frontal|nasal|occipital|parietal|sphenoid|temporal|zygomatic|maxilla|mandible|lacrimal|palatine|vomer|inferior_nasal|incus|malleus|stapes|hyoid/.test(n)) part='skull';
-            else if(/vertebra|sacrum|coccyx|disc_/.test(n)) part='vertebral';
-            else if(/rib_|sternum|costal_cartilage/.test(n)) part='thoracic';
-            else if(/clavicle|scapula|humerus|radius|ulna|metacarpal|phalang|carpal|cuneiform|scaphoid|lunate|pisiform|hamate|capitate|trapez/.test(n)){
-              part=/hand|metacarpal|phalang|carpal|cuneiform|scaphoid|lunate|pisiform|hamate|capitate|trapez/.test(n)?'hand':'upper_limb';
-            }
-            else if(/hip_bone|pelvic|pubic_symphysis/.test(n)) part='pelvic';
-            else if(/femur|patella|tibia|fibula/.test(n)) part='lower_limb';
-            else if(/foot|calcaneus|cuboid|talus|navicular|metatarsal|foot_phalanx/.test(n)) part='foot';
-            else if(/meniscus|cartilage|disc/.test(n)) part='cartilage';
-            else if(/tooth/.test(n)) part='teeth';
-
-            child.userData.part=part;
-            child.userData.originalColor=child.material.color?child.material.color.clone():new THREE.Color(0xffffff);
+        const raw=(child.name||'').toLowerCase().replace(/[\s\-]+/g,'_');
+        let key=raw,found=DB[key]?key:null;
+        if(!found){
+          let p=child.parent;
+          while(p&&!found){
+            const pn=(p.name||'').toLowerCase().replace(/[\s\-]+/g,'_');
+            if(DB[pn])found=pn;
+            p=p.parent;
           }
         }
-      });
-
-      scene.add(skeletonModel);
-
-      // hide loading
-      const loadingEl=document.querySelector('.loading');
-      if(loadingEl) loadingEl.style.display='none';
-      statusEl.innerHTML='<i class="fas fa-check-circle"></i> মডেল লোডেড';
-      statusEl.style.background='var(--gradient-success)';
-      progressBar.style.width='100%';
-
-      fitModelToView();
-      updatePartLabels();
-      console.log('Skeleton model loaded:',skeletonModel);
-    },
-    function(progress){
-      if(progress.total){
-        const percent=(progress.loaded/progress.total*100);
-        progressEl.textContent=`লোড হচ্ছে: ${percent.toFixed(1)}%`;
-        progressBar.style.width=`${percent}%`;
-      }else{
-        progressEl.textContent=`লোড হচ্ছে: ${(progress.loaded/1024/1024).toFixed(1)} MB`;
+        if(found){
+          child.userData.part=DB[found].grp;
+          child.userData.key=found;
+        }else{
+          let grp='skull';
+          if(/skull|ethmoid|frontal|nasal|occipital|parietal|sphenoid|temporal|zygomatic|maxilla|mandible|lacrimal|palatine|vomer|concha|incus|malleus|stapes|hyoid/.test(raw))grp='skull';
+          else if(/vertebra|sacrum|coccyx/.test(raw))grp='vertebral';
+          else if(/rib_|sternum/.test(raw))grp='thoracic';
+          else if(/clavicle|scapula|humerus|radius|ulna/.test(raw))grp='upper_limb';
+          else if(/hand|metacarpal|phalang|carpal|cuneiform|scaphoid|lunate|pisiform|hamate|capitate|trapez/.test(raw))grp='hand';
+          else if(/hip_bone|pelvic/.test(raw))grp='pelvic';
+          else if(/femur|patella|tibia|fibula/.test(raw))grp='lower_limb';
+          else if(/foot|calcaneus|cuboid|talus|navicular|metatarsal/.test(raw))grp='foot';
+          else if(/disc_|meniscus|costal_cartilage|pubic_symphysis/.test(raw))grp='cartilage';
+          else if(/tooth/.test(raw))grp='teeth';
+          child.userData.part=grp;
+          child.userData.key=null;
+        }
       }
-    },
-    function(error){
-      console.error('GLB load error:',error);
-      const loadingEl=document.querySelector('.loading');
-      loadingEl.innerHTML=`
-        <div style="text-align:center;color:var(--accent)">
-          <i class="fas fa-exclamation-triangle" style="font-size:3rem;margin-bottom:20px"></i>
-          <h3>লোডিং ত্রুটি</h3>
-          <p>Human_Skeleton_Anatomical.glb লোড করা যায়নি</p>
-          <p style="font-size:.85rem;margin-top:10px;color:#aaa">ফাইলটি একই ফোল্ডারে আছে কিনা এবং লোকাল সার্ভার থেকে খোলা হয়েছে কিনা নিশ্চিত করুন।</p>
-          <button onclick="location.reload()" style="margin-top:20px;padding:12px 24px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer">আবার চেষ্টা করুন</button>
-        </div>`;
+    });
+    scene.add(model);
+
+    const box=new THREE.Box3().setFromObject(model);
+    const yMin=box.min.y;
+    scene.children.forEach(c=>{if(c.isMesh&&c.material&&c.material.isShadowMaterial)c.position.y=yMin-0.01;});
+
+    loading.style.display='none';
+    statusPill.className='pill ok';
+    statusPill.innerHTML='<i class="fas fa-check-circle"></i><span>'+UI[LANG].loaded+'</span>';
+    fitView();renderChips();renderDefault();
+  }, p=>{
+    if(p.total){
+      const pct=(p.loaded/p.total*100);
+      loadText.textContent=UI[LANG].loadingSub+' '+pct.toFixed(0)+'%';
+      loadBar.style.width=pct+'%';
     }
-  );
+  }, err=>{
+    console.error(err);
+    loading.innerHTML=`<div class="loading-card" style="color:#FB7185">
+      <i class="fas fa-triangle-exclamation" style="font-size:2.2rem;margin-bottom:12px"></i>
+      <h3>${UI[LANG].errorTitle}</h3>
+      <p>${UI[LANG].errorSub}</p>
+      <button onclick="location.reload()" style="margin-top:14px;padding:9px 18px;background:#F43F5E;color:#fff;border:none;border-radius:9px;cursor:pointer;font-weight:600">${UI[LANG].retry}</button>
+    </div>`;
+  });
 }
 
-/* ================= LABELS ================= */
-function createPartLabels(){
-  const container=document.getElementById('part-labels');
-  for(const id in partDefinitions){
-    const el=document.createElement('div');
-    el.className='part-label';
-    el.id='label-'+id;
-    el.textContent=partDefinitions[id].name;
-    container.appendChild(el);
-  }
-}
-
-function updatePartLabels(){
-  if(!skeletonModel) return;
-  const canvas=renderer.domElement;
-  for(const id in partDefinitions){
-    const el=document.getElementById('label-'+id);
-    if(!el) continue;
-    const pos=partDefinitions[id].position.clone();
-    pos.project(camera);
-    const x=(pos.x*.5+.5)*canvas.clientWidth;
-    const y=(pos.y*-.5+.5)*canvas.clientHeight;
-    el.style.left=x+'px';
-    el.style.top=y+'px';
-    if(pos.z<1 && pos.x>-1.2 && pos.x<1.2 && pos.y>-1.2 && pos.y<1.2){
-      el.classList.add('active');
-    }else{
-      el.classList.remove('active');
-    }
-  }
-}
-
-/* ================= FIT ================= */
-function fitModelToView(){
-  if(!skeletonModel) return;
-  const box=new THREE.Box3().setFromObject(skeletonModel);
-  const center=box.getCenter(new THREE.Vector3());
-  const size=box.getSize(new THREE.Vector3());
-  const maxDim=Math.max(size.x,size.y,size.z);
+function fitView(){
+  if(!model)return;
+  const box=new THREE.Box3().setFromObject(model);
+  const c=box.getCenter(new THREE.Vector3());
+  const s=box.getSize(new THREE.Vector3());
+  const max=Math.max(s.x,s.y,s.z);
   const fov=camera.fov*(Math.PI/180);
-  let cameraZ=Math.abs(maxDim/2/Math.tan(fov/2));
-  cameraZ*=1.35;
-
-  camera.position.set(center.x,center.y+size.y*0.05,center.z+cameraZ);
-  controls.target.copy(center);
-  controls.update();
-
-  controls.minDistance=maxDim*0.35;
-  controls.maxDistance=maxDim*3.5;
-
-  // Adjust label positions based on actual bounding box
-  const top=center.y+size.y*0.5;
-  const bottom=center.y-size.y*0.5;
-  const right=center.x+size.x*0.5;
-  partDefinitions.skull.position.set(center.x,top-size.y*0.08,center.z);
-  partDefinitions.vertebral.position.set(center.x,center.y+size.y*0.05,center.z);
-  partDefinitions.thoracic.position.set(center.x,center.y+size.y*0.22,center.z);
-  partDefinitions.upper_limb.position.set(center.x+size.x*0.42,center.y+size.y*0.25,center.z);
-  partDefinitions.hand.position.set(center.x+size.x*0.5,center.y+size.y*0.02,center.z);
-  partDefinitions.pelvic.position.set(center.x,center.y-size.y*0.1,center.z);
-  partDefinitions.lower_limb.position.set(center.x+size.x*0.28,center.y-size.y*0.28,center.z);
-  partDefinitions.foot.position.set(center.x+size.x*0.28,bottom+size.y*0.04,center.z);
-  partDefinitions.cartilage.position.set(center.x,center.y-size.y*0.02,center.z+size.z*0.35);
-  partDefinitions.teeth.position.set(center.x,top-size.y*0.16,center.z+size.z*0.3);
+  let z=Math.abs(max/2/Math.tan(fov/2))*1.3;
+  camera.position.set(c.x,c.y+s.y*0.05,c.z+z);
+  controls.target.copy(c);controls.update();
+  controls.minDistance=max*0.35;controls.maxDistance=max*3.5;
 }
-
-/* ================= RESIZE / ANIMATE ================= */
-function onWindowResize(){
-  const canvas=document.getElementById('model-canvas');
+function onResize(){
+  const canvas=document.getElementById('canvas');
   camera.aspect=canvas.clientWidth/canvas.clientHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(canvas.clientWidth,canvas.clientHeight);
-  updatePartLabels();
 }
-
 function animate(){
   requestAnimationFrame(animate);
-
-  if(autoRotate && skeletonModel){
-    skeletonModel.rotation.y+=0.004;
-  }
-
-  // Explode / implode interpolation
-  if(exploded){
-    explodeAmount=THREE.MathUtils.lerp(explodeAmount,1,0.08);
-  }else{
-    explodeAmount=THREE.MathUtils.lerp(explodeAmount,0,0.08);
-  }
-  if(skeletonModel){
-    skeletonModel.traverse(child=>{
-      if(child.isMesh && originalPositions.has(child)){
-        const orig=originalPositions.get(child);
-        const dir=new THREE.Vector3(0,0,0);
-        if(child.userData.part==='skull') dir.set(0,1,0);
-        else if(child.userData.part==='vertebral') dir.set(0,0,0);
-        else if(child.userData.part==='thoracic') dir.set(0,0.4,0.6);
-        else if(child.userData.part==='upper_limb') dir.set(1,0.3,0);
-        else if(child.userData.part==='hand') dir.set(1.2,0,0);
-        else if(child.userData.part==='pelvic') dir.set(0,-0.3,0);
-        else if(child.userData.part==='lower_limb') dir.set(0.8,-0.6,0);
-        else if(child.userData.part==='foot') dir.set(0.8,-1,0);
-        child.position.copy(orig).addScaledVector(dir,explodeAmount*0.12);
+  if(autoRotate&&model)model.rotation.y+=0.004;
+  explodeAmt=THREE.MathUtils.lerp(explodeAmt,exploded?1:0,0.08);
+  if(model){
+    model.traverse(child=>{
+      if(child.isMesh&&origPos.has(child)){
+        const o=origPos.get(child);const d=new THREE.Vector3();
+        switch(child.userData.part){
+          case 'skull':d.set(0,1,0);break;case 'vertebral':d.set(0,0,0);break;
+          case 'thoracic':d.set(0,0.4,0.6);break;case 'upper_limb':d.set(1,0.3,0);break;
+          case 'hand':d.set(1.2,0,0);break;case 'pelvic':d.set(0,-0.3,0);break;
+          case 'lower_limb':d.set(0.8,-0.6,0);break;case 'foot':d.set(0.8,-1,0);break;
+        }
+        child.position.copy(o).addScaledVector(d,explodeAmt*0.12);
       }
     });
   }
-
-  controls.update();
-  updatePartLabels();
-  renderer.render(scene,camera);
+  controls.update();renderer.render(scene,camera);
 }
 
-/* ================= INFO & HIGHLIGHT ================= */
-function showOrganInfo(part){
-  document.querySelectorAll('.organ-info').forEach(el=>el.classList.remove('active'));
-  const infoEl=document.getElementById(part+'-info')||document.getElementById('default-info');
-  if(infoEl) infoEl.classList.add('active');
+/* ===== 5. UI RENDERING ===== */
+const $=id=>document.getElementById(id);
+const t=k=>UI[LANG][k];
 
-  const title=partDefinitions[part]?partDefinitions[part].name:'কঙ্কাল পরিচিতি';
-  document.getElementById('current-part').textContent=title;
-
-  highlightPart(part);
-}
-
-function highlightPart(part){
-  if(!skeletonModel) return;
-  skeletonModel.traverse(child=>{
-    if(child.isMesh){
-      const orig=originalMaterials.get(child);
-      if(orig) child.material=orig;
-    }
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.body.classList.toggle('lang-en',LANG==='en');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    if(UI[LANG][k]!==undefined)el.textContent=UI[LANG][k];
   });
-  if(!part||part==='default') return;
-  skeletonModel.traverse(child=>{
-    if(child.isMesh && child.userData.part===part){
-      const m=child.material.clone();
-      m.emissive=new THREE.Color(0x224422);
-      m.emissiveIntensity=0.8;
-      child.material=m;
-    }
-  });
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===LANG));
+  const sp=$('statusPill');
+  if(model&&sp.classList.contains('ok'))sp.innerHTML='<i class="fas fa-check-circle"></i><span>'+t('loaded')+'</span>';
+  renderChips();
+  if(selectedMesh)renderBone(selectedMesh);else renderDefault();
 }
 
-function showPartTooltip(part,x,y){
-  const tip=document.getElementById('part-tooltip');
-  const info=partDefinitions[part];
-  if(!info) return;
-  tip.innerHTML=`<h4>${info.name}</h4><p>${info.desc}</p>`;
-  tip.style.left=(x+15)+'px';
-  tip.style.top=(y+15)+'px';
-  tip.classList.add('active');
-}
-function hidePartTooltip(){
-  document.getElementById('part-tooltip').classList.remove('active');
-}
-
-/* ================= CONTROLS ================= */
-function zoomIn(){
-  const dir=new THREE.Vector3();
-  camera.getWorldDirection(dir);
-  camera.position.addScaledVector(dir,-0.35);
-  controls.update();
-}
-function zoomOut(){
-  const dir=new THREE.Vector3();
-  camera.getWorldDirection(dir);
-  camera.position.addScaledVector(dir,0.35);
-  controls.update();
-}
-
-function toggleDarkMode(){
-  isDarkMode=!isDarkMode;
-  const t=document.getElementById('theme-toggle');
-  if(isDarkMode){
-    document.body.style.background='linear-gradient(135deg,#0F0F1E 0%,#1A1A2E 50%,#16213E 100%)';
-    t.innerHTML='<i class="fas fa-sun"></i>';
-    t.style.background='rgba(255,255,255,.2)';
-    scene.background=new THREE.Color(0x0A0A14);
-  }else{
-    document.body.style.background='var(--gradient-primary)';
-    t.innerHTML='<i class="fas fa-moon"></i>';
-    t.style.background='rgba(42,42,74,.85)';
-    scene.background=new THREE.Color(0x1A1A2E);
-  }
-}
-
-/* ================= EVENTS ================= */
-document.getElementById('rotate-btn').addEventListener('click',function(){
-  autoRotate=!autoRotate;
-  controls.autoRotate=autoRotate;
-  this.classList.toggle('active',autoRotate);
-});
-
-document.getElementById('reset-btn').addEventListener('click',function(){
-  controls.reset();
-  if(skeletonModel) skeletonModel.rotation.set(0,0,0);
-  exploded=false;
-  explodeAmount=0;
-  document.getElementById('explode-btn').classList.remove('active');
-  showOrganInfo('default');
-  fitModelToView();
-});
-
-document.getElementById('wireframe-btn').addEventListener('click',function(){
-  wireframeMode=!wireframeMode;
-  if(skeletonModel){
-    skeletonModel.traverse(child=>{
-      if(child.isMesh) child.material.wireframe=wireframeMode;
+function renderChips(){
+  const wrap=$('chips');wrap.innerHTML='';
+  const groups=['skull','vertebral','thoracic','upper_limb','hand','pelvic','lower_limb','foot','cartilage','teeth'];
+  const icons={skull:'fa-skull',vertebral:'fa-bone',thoracic:'fa-ribbon',upper_limb:'fa-hand',hand:'fa-hand-fist',pelvic:'fa-person',lower_limb:'fa-shoe-prints',foot:'fa-shoe-prints',cartilage:'fa-circle-nodes',teeth:'fa-tooth'};
+  groups.forEach(g=>{
+    const b=document.createElement('div');
+    b.className='chip';b.dataset.group=g;
+    b.innerHTML=`<div class="ico"><i class="fas ${icons[g]}"></i></div><b>${UI[LANG].groups[g]}</b><span>${GROUP[g][LANG].name.split('(')[0].trim()}</span>`;
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      b.classList.add('active');
+      selectedMesh=null;
+      renderGroup(g);highlightGroup(g);
     });
-  }
-  this.classList.toggle('active',wireframeMode);
-});
-
-document.getElementById('explode-btn').addEventListener('click',function(){
-  exploded=!exploded;
-  this.classList.toggle('active',exploded);
-});
-
-document.getElementById('zoom-in-btn').addEventListener('click',zoomIn);
-document.getElementById('zoom-out-btn').addEventListener('click',zoomOut);
-document.getElementById('theme-toggle').addEventListener('click',toggleDarkMode);
-
-document.querySelectorAll('.feature-card').forEach(card=>{
-  card.addEventListener('click',function(){
-    showOrganInfo(this.dataset.part);
+    wrap.appendChild(b);
   });
-});
+}
 
-/* Raycasting */
+function renderDefault(){
+  $('detail').innerHTML=`
+    <div class="detail-title"><i class="fas fa-star-of-life"></i>${t('defaultTitle')}</div>
+    <div class="detail"><p>${t('defaultDesc')}</p></div>
+    <div class="detail-title" style="border-bottom-color:#EAE2D9"><i class="fas fa-list-check"></i>${t('facts')}</div>
+    <ul class="facts">${t('defaultFacts').map(f=>`<li>${f}</li>`).join('')}</ul>`;
+  $('panelTitle').textContent=t('panelTitle');
+  $('panelEn').textContent='';
+}
+
+function renderBone(mesh){
+  const key=mesh.userData.key,grp=mesh.userData.part;
+  let data=null,other='';
+  if(key&&DB[key]){
+    data=DB[key][LANG];
+    other=DB[key][LANG==='bn'?'en':'bn'].name;
+  }else if(GROUP[grp]){
+    data=GROUP[grp][LANG];
+    other=GROUP[grp][LANG==='bn'?'en':'bn'].name;
+  }
+  if(!data){renderDefault();return;}
+  $('panelTitle').textContent=data.name;
+  $('panelEn').textContent=other;
+  $('detail').innerHTML=`
+    <div class="detail-title">
+      <i class="fas fa-info-circle"></i>${t('desc')}
+      <span class="badge">${UI[LANG].groups[grp]||grp}</span>
+    </div>
+    <div class="detail"><p>${data.desc}</p></div>
+    ${data.facts&&data.facts.length?`
+      <div class="detail-title" style="border-bottom-color:#EAE2D9"><i class="fas fa-list-check"></i>${t('facts')}</div>
+      <ul class="facts">${data.facts.map(f=>`<li>${f}</li>`).join('')}</ul>`:''}
+    <div><span class="group-tag"><i class="fas fa-layer-group"></i>${UI[LANG].groups[grp]||grp}</span></div>`;
+}
+
+function renderGroup(g){
+  const data=GROUP[g][LANG];
+  const other=GROUP[g][LANG==='bn'?'en':'bn'].name;
+  $('panelTitle').textContent=data.name;
+  $('panelEn').textContent=other;
+  $('detail').innerHTML=`
+    <div class="detail-title"><i class="fas fa-info-circle"></i>${t('desc')}</div>
+    <div class="detail"><p>${data.desc}</p></div>
+    <div class="detail-title" style="border-bottom-color:#EAE2D9"><i class="fas fa-list-check"></i>${t('facts')}</div>
+    <ul class="facts">${data.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+    <div><span class="group-tag"><i class="fas fa-layer-group"></i>${UI[LANG].groups[g]}</span></div>`;
+}
+
+function resetMats(){if(!model)return;model.traverse(c=>{if(c.isMesh&&origMat.has(c))c.material=origMat.get(c);});}
+function highlightNone(){resetMats();}
+function highlightMesh(mesh){
+  resetMats();
+  if(!mesh||!mesh.material)return;
+  const m=mesh.material.clone();
+  if(m.emissive)m.emissive=new THREE.Color(0xFBBF24);
+  m.emissiveIntensity=0.55;
+  mesh.material=m;
+}
+function highlightGroup(grp){
+  resetMats();
+  if(!model)return;
+  model.traverse(c=>{
+    if(c.isMesh&&c.userData.part===grp){
+      const m=c.material.clone();
+      if(m.emissive)m.emissive=new THREE.Color(0x14B8A6);
+      m.emissiveIntensity=0.45;
+      c.material=m;
+    }
+  });
+}
+function showTip(text,x,y){const tip=$('tooltip');tip.textContent=text;tip.style.left=(x+12)+'px';tip.style.top=(y+12)+'px';tip.classList.add('show');}
+function hideTip(){$('tooltip').classList.remove('show');}
+
 const raycaster=new THREE.Raycaster();
 const mouse=new THREE.Vector2();
-const canvas=document.getElementById('model-canvas');
-
-canvas.addEventListener('click',function(event){
-  if(!skeletonModel) return;
-  const rect=canvas.getBoundingClientRect();
-  mouse.x=((event.clientX-rect.left)/canvas.clientWidth)*2-1;
-  mouse.y=-((event.clientY-rect.top)/canvas.clientHeight)*2+1;
+function pick(cx,cy){
+  const canvas=$('canvas');
+  const r=canvas.getBoundingClientRect();
+  mouse.x=((cx-r.left)/r.width)*2-1;
+  mouse.y=-((cy-r.top)/r.height)*2+1;
   raycaster.setFromCamera(mouse,camera);
-  const intersects=raycaster.intersectObjects(skeletonModel.children,true);
-  if(intersects.length>0){
-    const part=intersects[0].object.userData.part||'default';
-    showOrganInfo(part);
-  }
-});
+  const hits=raycaster.intersectObjects(model.children,true);
+  return hits.length?hits[0].object:null;
+}
 
-canvas.addEventListener('mousemove',function(event){
-  if(!skeletonModel) return;
-  const rect=canvas.getBoundingClientRect();
-  mouse.x=((event.clientX-rect.left)/canvas.clientWidth)*2-1;
-  mouse.y=-((event.clientY-rect.top)/canvas.clientHeight)*2+1;
-  raycaster.setFromCamera(mouse,camera);
-  const intersects=raycaster.intersectObjects(skeletonModel.children,true);
-  if(intersects.length>0){
-    const part=intersects[0].object.userData.part;
-    if(part && part!==hoveredPart){
-      hoveredPart=part;
-      showPartTooltip(part,event.clientX,event.clientY);
-    }
-    canvas.style.cursor='pointer';
-  }else{
-    if(hoveredPart){
-      hoveredPart=null;
-      hidePartTooltip();
-    }
-    canvas.style.cursor='grab';
-  }
-});
+/* ===== 6. EVENTS ===== */
+function bindEvents(){
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      LANG=b.dataset.lang;
+      localStorage.setItem('skel_lang',LANG);
+      applyLang();
+    });
+  });
 
-window.addEventListener('load',init);
+  $('btnRotate').addEventListener('click',function(){
+    autoRotate=!autoRotate;controls.autoRotate=autoRotate;
+    userRotated=true;
+    this.classList.toggle('active',autoRotate);
+  });
+  $('btnReset').addEventListener('click',()=>{
+    controls.reset();
+    if(model)model.rotation.set(0,0,0);
+    exploded=false;explodeAmt=0;
+    $('btnExplode').classList.remove('active');
+    selectedMesh=null;
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    highlightNone();renderDefault();fitView();
+    autoRotate=false;controls.autoRotate=false;userRotated=false;
+    $('btnRotate').classList.remove('active');
+  });
+  $('btnWire').addEventListener('click',function(){
+    wireMode=!wireMode;
+    if(model)model.traverse(c=>{if(c.isMesh)c.material.wireframe=wireMode;});
+    this.classList.toggle('active',wireMode);
+  });
+  $('btnExplode').addEventListener('click',function(){
+    exploded=!exploded;this.classList.toggle('active',exploded);
+  });
+  $('btnZoomIn').addEventListener('click',()=>{
+    const d=new THREE.Vector3();camera.getWorldDirection(d);
+    camera.position.addScaledVector(d,-0.35);controls.update();
+  });
+  $('btnZoomOut').addEventListener('click',()=>{
+    const d=new THREE.Vector3();camera.getWorldDirection(d);
+    camera.position.addScaledVector(d,0.35);controls.update();
+  });
+
+  const canvas=$('canvas');
+  canvas.addEventListener('pointermove',e=>{
+    if(!model)return;
+    if(e.pointerType==='touch')return;
+    const obj=pick(e.clientX,e.clientY);
+    if(obj){
+      const key=obj.userData.key,grp=obj.userData.part;
+      const name=(key&&DB[key])?DB[key][LANG].name:(GROUP[grp]?GROUP[grp][LANG].name:'');
+      if(name){hoverMesh=obj;showTip(name,e.clientX,e.clientY);canvas.style.cursor='pointer';}
+      else{hideTip();canvas.style.cursor='grab';}
+    }else{hoverMesh=null;hideTip();canvas.style.cursor='grab';}
+  });
+  canvas.addEventListener('pointerleave',hideTip);
+
+  canvas.addEventListener('click',e=>{
+    if(!model)return;
+    const now=Date.now();
+    if(now-lastClick<250)return;
+    lastClick=now;
+    const obj=pick(e.clientX,e.clientY);
+    if(obj){
+      selectedMesh=obj;
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      renderBone(obj);
+      highlightMesh(obj);
+      hideTip();
+    }
+  });
+}
+
+/* ===== 7. BOOT ===== */
+window.addEventListener('load',()=>{
+  init3D();
+  applyLang();
+  bindEvents();
+  document.getElementById('btnRotate').classList.remove('active');
+});
 </script>
 </body>
 </html>
